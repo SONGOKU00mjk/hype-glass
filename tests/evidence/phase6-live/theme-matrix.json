@@ -1,0 +1,1284 @@
+{
+  "themes": [
+    {
+      "theme": "cappuccino",
+      "name": "Cappuccino",
+      "checks": {
+        "theme_set_exit": {
+          "ok": true,
+          "detail": ""
+        },
+        "foot_survived_theme_switch": {
+          "ok": true,
+          "detail": "window and process still present"
+        },
+        "status_theme": {
+          "ok": true,
+          "detail": "theme: Cappuccino (cappuccino)"
+        },
+        "status_current_in_sync": {
+          "ok": true,
+          "detail": "current: /home/goku/.config/hypr/rice/current/state.lua (in sync)"
+        },
+        "configerrors_empty": {
+          "ok": true,
+          "detail": ""
+        },
+        "waybar_pid_stable": {
+          "ok": true,
+          "detail": "[152350]"
+        },
+        "mako_pid_stable": {
+          "ok": true,
+          "detail": "[152351]"
+        },
+        "active_border_matches": {
+          "ok": true,
+          "detail": "#b4582b"
+        },
+        "inactive_border_matches": {
+          "ok": true,
+          "detail": "#a68d75"
+        },
+        "wallpaper_file_exists": {
+          "ok": true,
+          "detail": "/home/goku/Pictures/Wallpapers/67.jpg"
+        },
+        "wallpaper_applied": {
+          "ok": true,
+          "detail": "ok DP-1: /home/goku/Pictures/Wallpapers/67.jpg (fill)"
+        },
+        "mako_layer": {
+          "ok": true,
+          "detail": ""
+        },
+        "screenshot": {
+          "ok": true,
+          "detail": "/mnt/Movies/Obs/Hyprland-config/tests/evidence/phase6-live/theme-cappuccino.png"
+        },
+        "waybar_accent_visible": {
+          "ok": true,
+          "detail": "#b4582b"
+        },
+        "foot_regular1_visible": {
+          "ok": true,
+          "detail": "#b34a45"
+        },
+        "foot_regular2_visible": {
+          "ok": true,
+          "detail": "#5f865b"
+        },
+        "foot_regular3_visible": {
+          "ok": true,
+          "detail": "#b07a2a"
+        },
+        "mako_bg_visible": {
+          "ok": true,
+          "detail": "#f7efe5"
+        },
+        "mako_text_visible": {
+          "ok": true,
+          "detail": "#3a2b24"
+        },
+        "mako_border_visible": {
+          "ok": true,
+          "detail": "#b4582b"
+        },
+        "foto_layer": {
+          "ok": true,
+          "detail": "(576, 403, 768, 326)"
+        },
+        "foto_bg_visible": {
+          "ok": true,
+          "detail": "#f0e4d3"
+        },
+        "foto_fg_visible": {
+          "ok": true,
+          "detail": "#3a2b24"
+        },
+        "foto_sel_visible": {
+          "ok": true,
+          "detail": "#b4582b"
+        },
+        "foto_border_visible": {
+          "ok": true,
+          "detail": "#b4582b"
+        },
+        "foto_closed_on_escape": {
+          "ok": true,
+          "detail": "layer gone and process exited"
+        }
+      },
+      "values": {
+        "foot_geometry": {
+          "at": [
+            26,
+            70
+          ],
+          "size": [
+            1868,
+            992
+          ]
+        },
+        "status_theme_line": "theme: Cappuccino (cappuccino)",
+        "status_current_line": "current: /home/goku/.config/hypr/rice/current/state.lua (in sync)",
+        "waybar_pids": [
+          152350
+        ],
+        "mako_pids": [
+          152351
+        ],
+        "wally_pids": [
+          152361
+        ],
+        "expected": {
+          "waybar_accent": "#b4582b",
+          "foot": {
+            "regular1": "#b34a45",
+            "regular2": "#5f865b",
+            "regular3": "#b07a2a"
+          },
+          "mako": {
+            "bg": "#f7efe5",
+            "text": "#3a2b24",
+            "border": "#b4582b"
+          },
+          "foto": {
+            "bg": "#f0e4d3",
+            "fg": "#3a2b24",
+            "sel": "#b4582b",
+            "accent": "#d98e54",
+            "border": "#b4582b"
+          },
+          "state": {
+            "active_border": "#b4582b",
+            "inactive_border": "#a68d75"
+          }
+        },
+        "live_active_border": "#b4582b",
+        "live_inactive_border": "#a68d75",
+        "wally_query": "ok DP-1: /home/goku/Pictures/Wallpapers/67.jpg (fill)",
+        "mako_geometry": [
+          1532,
+          52,
+          388,
+          128
+        ],
+        "waybar_accent_px": 700,
+        "foot_regular1_px": 456,
+        "foot_regular2_px": 456,
+        "foot_regular3_px": 456,
+        "mako_bg_px": 22111,
+        "mako_text_px": 292,
+        "mako_border_px": 1560,
+        "foto_bg_px": 25838,
+        "foto_fg_px": 353,
+        "foto_sel_px": 25116,
+        "foto_border_px": 25116,
+        "foot_pid": 177361
+      }
+    },
+    {
+      "theme": "mocha",
+      "name": "Mocha",
+      "checks": {
+        "theme_set_exit": {
+          "ok": true,
+          "detail": ""
+        },
+        "foot_survived_theme_switch": {
+          "ok": true,
+          "detail": "window and process still present"
+        },
+        "status_theme": {
+          "ok": true,
+          "detail": "theme: Mocha (mocha)"
+        },
+        "status_current_in_sync": {
+          "ok": true,
+          "detail": "current: /home/goku/.config/hypr/rice/current/state.lua (in sync)"
+        },
+        "configerrors_empty": {
+          "ok": true,
+          "detail": ""
+        },
+        "waybar_pid_stable": {
+          "ok": true,
+          "detail": "[152350]"
+        },
+        "mako_pid_stable": {
+          "ok": true,
+          "detail": "[152351]"
+        },
+        "active_border_matches": {
+          "ok": true,
+          "detail": "#cba6f7"
+        },
+        "inactive_border_matches": {
+          "ok": true,
+          "detail": "#585b70"
+        },
+        "wallpaper_file_exists": {
+          "ok": true,
+          "detail": "/home/goku/Pictures/Wallpapers/76.png"
+        },
+        "wallpaper_applied": {
+          "ok": true,
+          "detail": "ok DP-1: /home/goku/Pictures/Wallpapers/76.png (fill)"
+        },
+        "mako_layer": {
+          "ok": true,
+          "detail": ""
+        },
+        "screenshot": {
+          "ok": true,
+          "detail": "/mnt/Movies/Obs/Hyprland-config/tests/evidence/phase6-live/theme-mocha.png"
+        },
+        "waybar_accent_visible": {
+          "ok": true,
+          "detail": "#cba6f7"
+        },
+        "foot_regular1_visible": {
+          "ok": true,
+          "detail": "#f38ba8"
+        },
+        "foot_regular2_visible": {
+          "ok": true,
+          "detail": "#a6e3a1"
+        },
+        "foot_regular3_visible": {
+          "ok": true,
+          "detail": "#f9e2af"
+        },
+        "mako_bg_visible": {
+          "ok": true,
+          "detail": "#181825"
+        },
+        "mako_text_visible": {
+          "ok": true,
+          "detail": "#cdd6f4"
+        },
+        "mako_border_visible": {
+          "ok": true,
+          "detail": "#cba6f7"
+        },
+        "foto_layer": {
+          "ok": true,
+          "detail": "(576, 403, 768, 326)"
+        },
+        "foto_bg_visible": {
+          "ok": true,
+          "detail": "#1e1e2e"
+        },
+        "foto_fg_visible": {
+          "ok": true,
+          "detail": "#cdd6f4"
+        },
+        "foto_sel_visible": {
+          "ok": true,
+          "detail": "#cba6f7"
+        },
+        "foto_border_visible": {
+          "ok": true,
+          "detail": "#cba6f7"
+        },
+        "foto_closed_on_escape": {
+          "ok": true,
+          "detail": "layer gone and process exited"
+        }
+      },
+      "values": {
+        "foot_geometry": {
+          "at": [
+            26,
+            70
+          ],
+          "size": [
+            1868,
+            992
+          ]
+        },
+        "status_theme_line": "theme: Mocha (mocha)",
+        "status_current_line": "current: /home/goku/.config/hypr/rice/current/state.lua (in sync)",
+        "waybar_pids": [
+          152350
+        ],
+        "mako_pids": [
+          152351
+        ],
+        "wally_pids": [
+          152361
+        ],
+        "expected": {
+          "waybar_accent": "#cba6f7",
+          "foot": {
+            "regular1": "#f38ba8",
+            "regular2": "#a6e3a1",
+            "regular3": "#f9e2af"
+          },
+          "mako": {
+            "bg": "#181825",
+            "text": "#cdd6f4",
+            "border": "#cba6f7"
+          },
+          "foto": {
+            "bg": "#1e1e2e",
+            "fg": "#cdd6f4",
+            "sel": "#cba6f7",
+            "accent": "#89b4fa",
+            "border": "#cba6f7"
+          },
+          "state": {
+            "active_border": "#cba6f7",
+            "inactive_border": "#585b70"
+          }
+        },
+        "live_active_border": "#cba6f7",
+        "live_inactive_border": "#585b70",
+        "wally_query": "ok DP-1: /home/goku/Pictures/Wallpapers/76.png (fill)",
+        "mako_geometry": [
+          1532,
+          52,
+          388,
+          128
+        ],
+        "waybar_accent_px": 700,
+        "foot_regular1_px": 912,
+        "foot_regular2_px": 912,
+        "foot_regular3_px": 912,
+        "mako_bg_px": 22347,
+        "mako_text_px": 272,
+        "mako_border_px": 1560,
+        "foto_bg_px": 216088,
+        "foto_fg_px": 353,
+        "foto_sel_px": 25116,
+        "foto_border_px": 25116,
+        "foot_pid": 177563
+      }
+    },
+    {
+      "theme": "mauve",
+      "name": "Mauve",
+      "checks": {
+        "theme_set_exit": {
+          "ok": true,
+          "detail": ""
+        },
+        "foot_survived_theme_switch": {
+          "ok": true,
+          "detail": "window and process still present"
+        },
+        "status_theme": {
+          "ok": true,
+          "detail": "theme: Mauve (mauve)"
+        },
+        "status_current_in_sync": {
+          "ok": true,
+          "detail": "current: /home/goku/.config/hypr/rice/current/state.lua (in sync)"
+        },
+        "configerrors_empty": {
+          "ok": true,
+          "detail": ""
+        },
+        "waybar_pid_stable": {
+          "ok": true,
+          "detail": "[152350]"
+        },
+        "mako_pid_stable": {
+          "ok": true,
+          "detail": "[152351]"
+        },
+        "active_border_matches": {
+          "ok": true,
+          "detail": "#ca9ee6"
+        },
+        "inactive_border_matches": {
+          "ok": true,
+          "detail": "#626880"
+        },
+        "wallpaper_file_exists": {
+          "ok": true,
+          "detail": "/home/goku/Pictures/Wallpapers/81.png"
+        },
+        "wallpaper_applied": {
+          "ok": true,
+          "detail": "ok DP-1: /home/goku/Pictures/Wallpapers/81.png (fill)"
+        },
+        "mako_layer": {
+          "ok": true,
+          "detail": ""
+        },
+        "screenshot": {
+          "ok": true,
+          "detail": "/mnt/Movies/Obs/Hyprland-config/tests/evidence/phase6-live/theme-mauve.png"
+        },
+        "waybar_accent_visible": {
+          "ok": true,
+          "detail": "#ca9ee6"
+        },
+        "foot_regular1_visible": {
+          "ok": true,
+          "detail": "#e78284"
+        },
+        "foot_regular2_visible": {
+          "ok": true,
+          "detail": "#a6d189"
+        },
+        "foot_regular3_visible": {
+          "ok": true,
+          "detail": "#e5c890"
+        },
+        "mako_bg_visible": {
+          "ok": true,
+          "detail": "#292c3c"
+        },
+        "mako_text_visible": {
+          "ok": true,
+          "detail": "#c6d0f5"
+        },
+        "mako_border_visible": {
+          "ok": true,
+          "detail": "#ca9ee6"
+        },
+        "foto_layer": {
+          "ok": true,
+          "detail": "(576, 403, 768, 326)"
+        },
+        "foto_bg_visible": {
+          "ok": true,
+          "detail": "#303446"
+        },
+        "foto_fg_visible": {
+          "ok": true,
+          "detail": "#c6d0f5"
+        },
+        "foto_sel_visible": {
+          "ok": true,
+          "detail": "#ca9ee6"
+        },
+        "foto_border_visible": {
+          "ok": true,
+          "detail": "#ca9ee6"
+        },
+        "foto_closed_on_escape": {
+          "ok": true,
+          "detail": "layer gone and process exited"
+        }
+      },
+      "values": {
+        "foot_geometry": {
+          "at": [
+            26,
+            70
+          ],
+          "size": [
+            1868,
+            992
+          ]
+        },
+        "status_theme_line": "theme: Mauve (mauve)",
+        "status_current_line": "current: /home/goku/.config/hypr/rice/current/state.lua (in sync)",
+        "waybar_pids": [
+          152350
+        ],
+        "mako_pids": [
+          152351
+        ],
+        "wally_pids": [
+          152361
+        ],
+        "expected": {
+          "waybar_accent": "#ca9ee6",
+          "foot": {
+            "regular1": "#e78284",
+            "regular2": "#a6d189",
+            "regular3": "#e5c890"
+          },
+          "mako": {
+            "bg": "#292c3c",
+            "text": "#c6d0f5",
+            "border": "#ca9ee6"
+          },
+          "foto": {
+            "bg": "#303446",
+            "fg": "#c6d0f5",
+            "sel": "#ca9ee6",
+            "accent": "#f4b8e4",
+            "border": "#ca9ee6"
+          },
+          "state": {
+            "active_border": "#ca9ee6",
+            "inactive_border": "#626880"
+          }
+        },
+        "live_active_border": "#ca9ee6",
+        "live_inactive_border": "#626880",
+        "wally_query": "ok DP-1: /home/goku/Pictures/Wallpapers/81.png (fill)",
+        "mako_geometry": [
+          1532,
+          52,
+          388,
+          128
+        ],
+        "waybar_accent_px": 700,
+        "foot_regular1_px": 912,
+        "foot_regular2_px": 912,
+        "foot_regular3_px": 912,
+        "mako_bg_px": 22346,
+        "mako_text_px": 272,
+        "mako_border_px": 1560,
+        "foto_bg_px": 14723,
+        "foto_fg_px": 353,
+        "foto_sel_px": 25116,
+        "foto_border_px": 25116,
+        "foot_pid": 177767
+      }
+    },
+    {
+      "theme": "tokyo-night",
+      "name": "Tokyo Night",
+      "checks": {
+        "theme_set_exit": {
+          "ok": true,
+          "detail": ""
+        },
+        "foot_survived_theme_switch": {
+          "ok": true,
+          "detail": "window and process still present"
+        },
+        "status_theme": {
+          "ok": true,
+          "detail": "theme: Tokyo Night (tokyo-night)"
+        },
+        "status_current_in_sync": {
+          "ok": true,
+          "detail": "current: /home/goku/.config/hypr/rice/current/state.lua (in sync)"
+        },
+        "configerrors_empty": {
+          "ok": true,
+          "detail": ""
+        },
+        "waybar_pid_stable": {
+          "ok": true,
+          "detail": "[152350]"
+        },
+        "mako_pid_stable": {
+          "ok": true,
+          "detail": "[152351]"
+        },
+        "active_border_matches": {
+          "ok": true,
+          "detail": "#7aa2f7"
+        },
+        "inactive_border_matches": {
+          "ok": true,
+          "detail": "#414868"
+        },
+        "wallpaper_file_exists": {
+          "ok": true,
+          "detail": "/home/goku/Pictures/Wallpapers/13.png"
+        },
+        "wallpaper_applied": {
+          "ok": true,
+          "detail": "ok DP-1: /home/goku/Pictures/Wallpapers/13.png (fill)"
+        },
+        "mako_layer": {
+          "ok": true,
+          "detail": ""
+        },
+        "screenshot": {
+          "ok": true,
+          "detail": "/mnt/Movies/Obs/Hyprland-config/tests/evidence/phase6-live/theme-tokyo-night.png"
+        },
+        "waybar_accent_visible": {
+          "ok": true,
+          "detail": "#7aa2f7"
+        },
+        "foot_regular1_visible": {
+          "ok": true,
+          "detail": "#f7768e"
+        },
+        "foot_regular2_visible": {
+          "ok": true,
+          "detail": "#9ece6a"
+        },
+        "foot_regular3_visible": {
+          "ok": true,
+          "detail": "#e0af68"
+        },
+        "mako_bg_visible": {
+          "ok": true,
+          "detail": "#16161e"
+        },
+        "mako_text_visible": {
+          "ok": true,
+          "detail": "#c0caf5"
+        },
+        "mako_border_visible": {
+          "ok": true,
+          "detail": "#7aa2f7"
+        },
+        "foto_layer": {
+          "ok": true,
+          "detail": "(576, 403, 768, 326)"
+        },
+        "foto_bg_visible": {
+          "ok": true,
+          "detail": "#1a1b26"
+        },
+        "foto_fg_visible": {
+          "ok": true,
+          "detail": "#c0caf5"
+        },
+        "foto_sel_visible": {
+          "ok": true,
+          "detail": "#7aa2f7"
+        },
+        "foto_border_visible": {
+          "ok": true,
+          "detail": "#7aa2f7"
+        },
+        "foto_closed_on_escape": {
+          "ok": true,
+          "detail": "layer gone and process exited"
+        }
+      },
+      "values": {
+        "foot_geometry": {
+          "at": [
+            26,
+            70
+          ],
+          "size": [
+            1868,
+            992
+          ]
+        },
+        "status_theme_line": "theme: Tokyo Night (tokyo-night)",
+        "status_current_line": "current: /home/goku/.config/hypr/rice/current/state.lua (in sync)",
+        "waybar_pids": [
+          152350
+        ],
+        "mako_pids": [
+          152351
+        ],
+        "wally_pids": [
+          152361
+        ],
+        "expected": {
+          "waybar_accent": "#7aa2f7",
+          "foot": {
+            "regular1": "#f7768e",
+            "regular2": "#9ece6a",
+            "regular3": "#e0af68"
+          },
+          "mako": {
+            "bg": "#16161e",
+            "text": "#c0caf5",
+            "border": "#7aa2f7"
+          },
+          "foto": {
+            "bg": "#1a1b26",
+            "fg": "#c0caf5",
+            "sel": "#7aa2f7",
+            "accent": "#bb9af7",
+            "border": "#7aa2f7"
+          },
+          "state": {
+            "active_border": "#7aa2f7",
+            "inactive_border": "#414868"
+          }
+        },
+        "live_active_border": "#7aa2f7",
+        "live_inactive_border": "#414868",
+        "wally_query": "ok DP-1: /home/goku/Pictures/Wallpapers/13.png (fill)",
+        "mako_geometry": [
+          1532,
+          52,
+          388,
+          128
+        ],
+        "waybar_accent_px": 707,
+        "foot_regular1_px": 912,
+        "foot_regular2_px": 912,
+        "foot_regular3_px": 912,
+        "mako_bg_px": 23325,
+        "mako_text_px": 319,
+        "mako_border_px": 1560,
+        "foto_bg_px": 203734,
+        "foto_fg_px": 353,
+        "foto_sel_px": 25116,
+        "foto_border_px": 25116,
+        "foot_pid": 177969
+      }
+    },
+    {
+      "theme": "neon-tide",
+      "name": "Neon Tide",
+      "checks": {
+        "theme_set_exit": {
+          "ok": true,
+          "detail": ""
+        },
+        "foot_survived_theme_switch": {
+          "ok": true,
+          "detail": "window and process still present"
+        },
+        "status_theme": {
+          "ok": true,
+          "detail": "theme: Neon Tide (neon-tide)"
+        },
+        "status_current_in_sync": {
+          "ok": true,
+          "detail": "current: /home/goku/.config/hypr/rice/current/state.lua (in sync)"
+        },
+        "configerrors_empty": {
+          "ok": true,
+          "detail": ""
+        },
+        "waybar_pid_stable": {
+          "ok": true,
+          "detail": "[152350]"
+        },
+        "mako_pid_stable": {
+          "ok": true,
+          "detail": "[152351]"
+        },
+        "active_border_matches": {
+          "ok": true,
+          "detail": "#6dd0f2"
+        },
+        "inactive_border_matches": {
+          "ok": true,
+          "detail": "#4b46b8"
+        },
+        "wallpaper_file_exists": {
+          "ok": true,
+          "detail": "/home/goku/Pictures/Wallpapers/91.png"
+        },
+        "wallpaper_applied": {
+          "ok": true,
+          "detail": "ok DP-1: /home/goku/Pictures/Wallpapers/91.png (fill)"
+        },
+        "mako_layer": {
+          "ok": true,
+          "detail": ""
+        },
+        "screenshot": {
+          "ok": true,
+          "detail": "/mnt/Movies/Obs/Hyprland-config/tests/evidence/phase6-live/theme-neon-tide.png"
+        },
+        "waybar_accent_visible": {
+          "ok": true,
+          "detail": "#6dd0f2"
+        },
+        "foot_regular1_visible": {
+          "ok": true,
+          "detail": "#ff6b9d"
+        },
+        "foot_regular2_visible": {
+          "ok": true,
+          "detail": "#72e6c3"
+        },
+        "foot_regular3_visible": {
+          "ok": true,
+          "detail": "#ffd88a"
+        },
+        "mako_bg_visible": {
+          "ok": true,
+          "detail": "#0b0725"
+        },
+        "mako_text_visible": {
+          "ok": true,
+          "detail": "#e0dbf6"
+        },
+        "mako_border_visible": {
+          "ok": true,
+          "detail": "#6dd0f2"
+        },
+        "foto_layer": {
+          "ok": true,
+          "detail": "(576, 403, 768, 326)"
+        },
+        "foto_bg_visible": {
+          "ok": true,
+          "detail": "#0f0a30"
+        },
+        "foto_fg_visible": {
+          "ok": true,
+          "detail": "#e0dbf6"
+        },
+        "foto_sel_visible": {
+          "ok": true,
+          "detail": "#6dd0f2"
+        },
+        "foto_border_visible": {
+          "ok": true,
+          "detail": "#6dd0f2"
+        },
+        "foto_closed_on_escape": {
+          "ok": true,
+          "detail": "layer gone and process exited"
+        }
+      },
+      "values": {
+        "foot_geometry": {
+          "at": [
+            26,
+            70
+          ],
+          "size": [
+            1868,
+            992
+          ]
+        },
+        "status_theme_line": "theme: Neon Tide (neon-tide)",
+        "status_current_line": "current: /home/goku/.config/hypr/rice/current/state.lua (in sync)",
+        "waybar_pids": [
+          152350
+        ],
+        "mako_pids": [
+          152351
+        ],
+        "wally_pids": [
+          152361
+        ],
+        "expected": {
+          "waybar_accent": "#6dd0f2",
+          "foot": {
+            "regular1": "#ff6b9d",
+            "regular2": "#72e6c3",
+            "regular3": "#ffd88a"
+          },
+          "mako": {
+            "bg": "#0b0725",
+            "text": "#e0dbf6",
+            "border": "#6dd0f2"
+          },
+          "foto": {
+            "bg": "#0f0a30",
+            "fg": "#e0dbf6",
+            "sel": "#6dd0f2",
+            "accent": "#d777d0",
+            "border": "#6dd0f2"
+          },
+          "state": {
+            "active_border": "#6dd0f2",
+            "inactive_border": "#4b46b8"
+          }
+        },
+        "live_active_border": "#6dd0f2",
+        "live_inactive_border": "#4b46b8",
+        "wally_query": "ok DP-1: /home/goku/Pictures/Wallpapers/91.png (fill)",
+        "mako_geometry": [
+          1532,
+          52,
+          388,
+          128
+        ],
+        "waybar_accent_px": 715,
+        "foot_regular1_px": 456,
+        "foot_regular2_px": 456,
+        "foot_regular3_px": 456,
+        "mako_bg_px": 22180,
+        "mako_text_px": 299,
+        "mako_border_px": 1561,
+        "foto_bg_px": 215942,
+        "foto_fg_px": 353,
+        "foto_sel_px": 25116,
+        "foto_border_px": 25116,
+        "foot_pid": 178172
+      }
+    },
+    {
+      "theme": "violet-bloom",
+      "name": "Violet Bloom",
+      "checks": {
+        "theme_set_exit": {
+          "ok": true,
+          "detail": ""
+        },
+        "foot_survived_theme_switch": {
+          "ok": true,
+          "detail": "window and process still present"
+        },
+        "status_theme": {
+          "ok": true,
+          "detail": "theme: Violet Bloom (violet-bloom)"
+        },
+        "status_current_in_sync": {
+          "ok": true,
+          "detail": "current: /home/goku/.config/hypr/rice/current/state.lua (in sync)"
+        },
+        "configerrors_empty": {
+          "ok": true,
+          "detail": ""
+        },
+        "waybar_pid_stable": {
+          "ok": true,
+          "detail": "[152350]"
+        },
+        "mako_pid_stable": {
+          "ok": true,
+          "detail": "[152351]"
+        },
+        "active_border_matches": {
+          "ok": true,
+          "detail": "#b98cff"
+        },
+        "inactive_border_matches": {
+          "ok": true,
+          "detail": "#57489c"
+        },
+        "wallpaper_file_exists": {
+          "ok": true,
+          "detail": "/home/goku/Pictures/Wallpapers/91.png"
+        },
+        "wallpaper_applied": {
+          "ok": true,
+          "detail": "ok DP-1: /home/goku/Pictures/Wallpapers/91.png (fill)"
+        },
+        "mako_layer": {
+          "ok": true,
+          "detail": ""
+        },
+        "screenshot": {
+          "ok": true,
+          "detail": "/mnt/Movies/Obs/Hyprland-config/tests/evidence/phase6-live/theme-violet-bloom.png"
+        },
+        "waybar_accent_visible": {
+          "ok": true,
+          "detail": "#b98cff"
+        },
+        "foot_regular1_visible": {
+          "ok": true,
+          "detail": "#ff7eb6"
+        },
+        "foot_regular2_visible": {
+          "ok": true,
+          "detail": "#8fe8c4"
+        },
+        "foot_regular3_visible": {
+          "ok": true,
+          "detail": "#ffe08a"
+        },
+        "mako_bg_visible": {
+          "ok": true,
+          "detail": "#12092e"
+        },
+        "mako_text_visible": {
+          "ok": true,
+          "detail": "#f0e8ff"
+        },
+        "mako_border_visible": {
+          "ok": true,
+          "detail": "#b98cff"
+        },
+        "foto_layer": {
+          "ok": true,
+          "detail": "(576, 403, 768, 326)"
+        },
+        "foto_bg_visible": {
+          "ok": true,
+          "detail": "#170d3a"
+        },
+        "foto_fg_visible": {
+          "ok": true,
+          "detail": "#f0e8ff"
+        },
+        "foto_sel_visible": {
+          "ok": true,
+          "detail": "#b98cff"
+        },
+        "foto_border_visible": {
+          "ok": true,
+          "detail": "#b98cff"
+        },
+        "foto_closed_on_escape": {
+          "ok": true,
+          "detail": "layer gone and process exited"
+        }
+      },
+      "values": {
+        "foot_geometry": {
+          "at": [
+            26,
+            70
+          ],
+          "size": [
+            1868,
+            992
+          ]
+        },
+        "status_theme_line": "theme: Violet Bloom (violet-bloom)",
+        "status_current_line": "current: /home/goku/.config/hypr/rice/current/state.lua (in sync)",
+        "waybar_pids": [
+          152350
+        ],
+        "mako_pids": [
+          152351
+        ],
+        "wally_pids": [
+          152361
+        ],
+        "expected": {
+          "waybar_accent": "#b98cff",
+          "foot": {
+            "regular1": "#ff7eb6",
+            "regular2": "#8fe8c4",
+            "regular3": "#ffe08a"
+          },
+          "mako": {
+            "bg": "#12092e",
+            "text": "#f0e8ff",
+            "border": "#b98cff"
+          },
+          "foto": {
+            "bg": "#170d3a",
+            "fg": "#f0e8ff",
+            "sel": "#b98cff",
+            "accent": "#f0a6d8",
+            "border": "#b98cff"
+          },
+          "state": {
+            "active_border": "#b98cff",
+            "inactive_border": "#57489c"
+          }
+        },
+        "live_active_border": "#b98cff",
+        "live_inactive_border": "#57489c",
+        "wally_query": "ok DP-1: /home/goku/Pictures/Wallpapers/91.png (fill)",
+        "mako_geometry": [
+          1532,
+          52,
+          388,
+          128
+        ],
+        "waybar_accent_px": 706,
+        "foot_regular1_px": 456,
+        "foot_regular2_px": 456,
+        "foot_regular3_px": 456,
+        "mako_bg_px": 22051,
+        "mako_text_px": 313,
+        "mako_border_px": 1561,
+        "foto_bg_px": 212100,
+        "foto_fg_px": 353,
+        "foto_sel_px": 25116,
+        "foto_border_px": 25116,
+        "foot_pid": 178375
+      }
+    },
+    {
+      "theme": "cobalt-noir",
+      "name": "Cobalt Noir",
+      "checks": {
+        "theme_set_exit": {
+          "ok": true,
+          "detail": ""
+        },
+        "foot_survived_theme_switch": {
+          "ok": true,
+          "detail": "window and process still present"
+        },
+        "status_theme": {
+          "ok": true,
+          "detail": "theme: Cobalt Noir (cobalt-noir)"
+        },
+        "status_current_in_sync": {
+          "ok": true,
+          "detail": "current: /home/goku/.config/hypr/rice/current/state.lua (in sync)"
+        },
+        "configerrors_empty": {
+          "ok": true,
+          "detail": ""
+        },
+        "waybar_pid_stable": {
+          "ok": true,
+          "detail": "[152350]"
+        },
+        "mako_pid_stable": {
+          "ok": true,
+          "detail": "[152351]"
+        },
+        "active_border_matches": {
+          "ok": true,
+          "detail": "#7cc7ff"
+        },
+        "inactive_border_matches": {
+          "ok": true,
+          "detail": "#3b4d91"
+        },
+        "wallpaper_file_exists": {
+          "ok": true,
+          "detail": "/home/goku/Pictures/Wallpapers/91.png"
+        },
+        "wallpaper_applied": {
+          "ok": true,
+          "detail": "ok DP-1: /home/goku/Pictures/Wallpapers/91.png (fill)"
+        },
+        "mako_layer": {
+          "ok": true,
+          "detail": ""
+        },
+        "screenshot": {
+          "ok": true,
+          "detail": "/mnt/Movies/Obs/Hyprland-config/tests/evidence/phase6-live/theme-cobalt-noir.png"
+        },
+        "waybar_accent_visible": {
+          "ok": true,
+          "detail": "#7cc7ff"
+        },
+        "foot_regular1_visible": {
+          "ok": true,
+          "detail": "#ff7a9c"
+        },
+        "foot_regular2_visible": {
+          "ok": true,
+          "detail": "#7fe3c4"
+        },
+        "foot_regular3_visible": {
+          "ok": true,
+          "detail": "#ffe19a"
+        },
+        "mako_bg_visible": {
+          "ok": true,
+          "detail": "#070b20"
+        },
+        "mako_text_visible": {
+          "ok": true,
+          "detail": "#e6e9ff"
+        },
+        "mako_border_visible": {
+          "ok": true,
+          "detail": "#7cc7ff"
+        },
+        "foto_layer": {
+          "ok": true,
+          "detail": "(576, 403, 768, 326)"
+        },
+        "foto_bg_visible": {
+          "ok": true,
+          "detail": "#0a0f2a"
+        },
+        "foto_fg_visible": {
+          "ok": true,
+          "detail": "#e6e9ff"
+        },
+        "foto_sel_visible": {
+          "ok": true,
+          "detail": "#7cc7ff"
+        },
+        "foto_border_visible": {
+          "ok": true,
+          "detail": "#7cc7ff"
+        },
+        "foto_closed_on_escape": {
+          "ok": true,
+          "detail": "layer gone and process exited"
+        }
+      },
+      "values": {
+        "foot_geometry": {
+          "at": [
+            26,
+            70
+          ],
+          "size": [
+            1868,
+            992
+          ]
+        },
+        "status_theme_line": "theme: Cobalt Noir (cobalt-noir)",
+        "status_current_line": "current: /home/goku/.config/hypr/rice/current/state.lua (in sync)",
+        "waybar_pids": [
+          152350
+        ],
+        "mako_pids": [
+          152351
+        ],
+        "wally_pids": [
+          152361
+        ],
+        "expected": {
+          "waybar_accent": "#7cc7ff",
+          "foot": {
+            "regular1": "#ff7a9c",
+            "regular2": "#7fe3c4",
+            "regular3": "#ffe19a"
+          },
+          "mako": {
+            "bg": "#070b20",
+            "text": "#e6e9ff",
+            "border": "#7cc7ff"
+          },
+          "foto": {
+            "bg": "#0a0f2a",
+            "fg": "#e6e9ff",
+            "sel": "#7cc7ff",
+            "accent": "#b7a4ff",
+            "border": "#7cc7ff"
+          },
+          "state": {
+            "active_border": "#7cc7ff",
+            "inactive_border": "#3b4d91"
+          }
+        },
+        "live_active_border": "#7cc7ff",
+        "live_inactive_border": "#3b4d91",
+        "wally_query": "ok DP-1: /home/goku/Pictures/Wallpapers/91.png (fill)",
+        "mako_geometry": [
+          1532,
+          52,
+          388,
+          128
+        ],
+        "waybar_accent_px": 713,
+        "foot_regular1_px": 456,
+        "foot_regular2_px": 456,
+        "foot_regular3_px": 456,
+        "mako_bg_px": 22118,
+        "mako_text_px": 310,
+        "mako_border_px": 1561,
+        "foto_bg_px": 215989,
+        "foto_fg_px": 353,
+        "foto_sel_px": 25116,
+        "foto_border_px": 25116,
+        "foot_pid": 178580
+      }
+    }
+  ],
+  "final": {
+    "status": "config: /home/goku/.config/hypr\ntheme: Violet Bloom (violet-bloom)\nanimation: fluid\nglass: hyprglass\ngame-mode: off\nwallpaper: /home/goku/Pictures/Wallpapers/91.png\ncurrent: /home/goku/.config/hypr/rice/current/state.lua (in sync)\nplugins-loaded: scrolloverview,hyprglass\n",
+    "wally_query": "ok DP-1: /home/goku/Pictures/Wallpapers/91.png (fill)",
+    "configerrors": "",
+    "expected": {
+      "waybar_accent": "#b98cff",
+      "foot": {
+        "regular1": "#ff7eb6",
+        "regular2": "#8fe8c4",
+        "regular3": "#ffe08a"
+      },
+      "mako": {
+        "bg": "#12092e",
+        "text": "#f0e8ff",
+        "border": "#b98cff"
+      },
+      "foto": {
+        "bg": "#170d3a",
+        "fg": "#f0e8ff",
+        "sel": "#b98cff",
+        "accent": "#f0a6d8",
+        "border": "#b98cff"
+      },
+      "state": {
+        "active_border": "#b98cff",
+        "inactive_border": "#57489c"
+      }
+    },
+    "active_border": "#b98cff",
+    "active_ws": 2,
+    "foot_survived_restore_switch": true,
+    "foot_windows_left": [],
+    "foto_left": []
+  }
+}

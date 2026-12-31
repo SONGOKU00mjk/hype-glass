@@ -1,0 +1,10 @@
+{
+  "schema": 1, "version": "1.3.0", "versionCheck": "match", "active": true, "shaders": "pending", "itemProtocol": true,
+  "features": {
+    "windows": {"enabled": false, "active": false, "reason": "disabled"},
+    "layers": {"enabled": true, "active": true, "reason": null},
+    "popups": {"enabled": true, "active": true, "reason": null},
+    "subsurfaces": {"enabled": false, "active": false, "reason": "disabled"}
+  }
+}
+

@@ -1,0 +1,8 @@
+config: /mnt/Movies/Obs/Hyprland-config/config/hypr
+theme: Violet Bloom (violet-bloom)
+animation: fluid
+glass: hyprglass
+game-mode: off
+wallpaper: /home/goku/Pictures/Wallpapers/91.png
+current: /mnt/Movies/Obs/Hyprland-config/config/hypr/rice/current/state.lua (in sync)
+plugins-loaded: hyprglass

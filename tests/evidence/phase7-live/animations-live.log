@@ -1,0 +1,5 @@
+minimal: set_exit=0 leaves=ok mismatches=[]
+showoff: set_exit=0 leaves=ok mismatches=[]
+fluid: set_exit=0 leaves=ok mismatches=[]
+FAILURES: none
+ALL CHECKS PASSED

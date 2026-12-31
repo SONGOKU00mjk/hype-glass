@@ -1,0 +1,1 @@
+-- Game mode: off — base theme/animation/glass settings apply.

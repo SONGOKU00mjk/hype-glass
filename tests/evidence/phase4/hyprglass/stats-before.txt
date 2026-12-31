@@ -1,0 +1,7 @@
+hyprglass stats
+  stage timers: off (hg.config({ debug = { timers = true } }))
+
+  monitor          frames  win_draws  opaque_skip   win_hit  win_miss  win_defer  win_disc  layer_draws  layer_hit layer_miss layer_defer  sub_draws      sub_hit    sub_miss   sub_defer  xray_copy  xray_defer  xray_evict  blur_pass  sampled_mpx   glass_mpx frost_build contour_build  contrast_pass  contrast_read
+  WAYLAND-1             7          0            0         0         0          0         0            0          0          0           0          0            0           0           0          0           0           0          0         0.00        0.00           0             0              0              0
+                 per frame: 0.00 win draws, 0.00 layer draws, 0.00 sub draws, 0.00 blur passes, 0.000 sampled mpx, 0.000 glass mpx
+

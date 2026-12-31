@@ -1,0 +1,10 @@
+initial pids {'waybar': [152350], 'mako': [152351]} original_ws 2 state hyprglass
+=== glass-off ===
+=== hyprliquid ===
+=== hyprglass ===
+=== summary ===
+glass-off    PASS
+hyprliquid   PASS
+hyprglass    PASS
+final glass=hyprglass theme_ok=True plugins=['hyprglass', 'scrolloverview'] configerrors_empty=True ws=2
+ALL CHECKS PASSED

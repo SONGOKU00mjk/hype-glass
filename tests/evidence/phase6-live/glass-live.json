@@ -1,0 +1,562 @@
+{
+  "phases": [
+    {
+      "phase": "glass-off",
+      "checks": {
+        "glass_set_exit": {
+          "ok": true,
+          "detail": ""
+        },
+        "status_glass_off": {
+          "ok": true,
+          "detail": "off"
+        },
+        "plugins_expected": {
+          "ok": true,
+          "detail": "['scrolloverview']"
+        },
+        "plugins_forbidden": {
+          "ok": true,
+          "detail": "['scrolloverview']"
+        },
+        "configerrors_empty": {
+          "ok": true,
+          "detail": ""
+        },
+        "waybar_pid_stable": {
+          "ok": true,
+          "detail": "[152350]"
+        },
+        "mako_pid_stable": {
+          "ok": true,
+          "detail": "[152351]"
+        },
+        "screenshot": {
+          "ok": true,
+          "detail": "/mnt/Movies/Obs/Hyprland-config/tests/evidence/phase6-live/glass-off.png"
+        },
+        "waybar_visible_and_themed": {
+          "ok": true,
+          "detail": "#b98cff"
+        },
+        "foot_visible_and_themed_regular1": {
+          "ok": true,
+          "detail": "#ff7eb6"
+        },
+        "foot_visible_and_themed_regular2": {
+          "ok": true,
+          "detail": "#8fe8c4"
+        },
+        "foot_visible_and_themed_regular3": {
+          "ok": true,
+          "detail": "#ffe08a"
+        },
+        "mako_layer": {
+          "ok": true,
+          "detail": ""
+        },
+        "mako_bg_visible": {
+          "ok": true,
+          "detail": "#12092e"
+        },
+        "mako_text_visible": {
+          "ok": true,
+          "detail": "#f0e8ff"
+        },
+        "mako_border_visible": {
+          "ok": true,
+          "detail": "#b98cff"
+        },
+        "foto_layer": {
+          "ok": true,
+          "detail": "(576, 403, 768, 326)"
+        },
+        "foto_bg_visible": {
+          "ok": true,
+          "detail": "#170d3a"
+        },
+        "foto_fg_visible": {
+          "ok": true,
+          "detail": "#f0e8ff"
+        },
+        "foto_sel_visible": {
+          "ok": true,
+          "detail": "#b98cff"
+        },
+        "foto_border_visible": {
+          "ok": true,
+          "detail": "#b98cff"
+        },
+        "foto_closed": {
+          "ok": true,
+          "detail": "closed via Escape"
+        },
+        "mako_solid_theme_no_alpha": {
+          "ok": true,
+          "detail": "#12092e"
+        },
+        "mako_absent_from_hyprglass_layer_rules": {
+          "ok": true,
+          "detail": ""
+        },
+        "mako_absent_from_hyprliquid_layer_rules": {
+          "ok": true,
+          "detail": ""
+        },
+        "theme_switch_under_off_exit": {
+          "ok": true,
+          "detail": ""
+        },
+        "glass_stays_off_after_theme_switch": {
+          "ok": true,
+          "detail": "off"
+        },
+        "no_glass_plugin_after_theme_switch": {
+          "ok": true,
+          "detail": "['scrolloverview']"
+        },
+        "configerrors_empty_after_theme_switch": {
+          "ok": true,
+          "detail": ""
+        },
+        "waybar_updates_under_glass_off": {
+          "ok": true,
+          "detail": "#7aa2f7"
+        },
+        "theme_restore_under_off_exit": {
+          "ok": true,
+          "detail": ""
+        },
+        "glass_stays_off_after_theme_restore": {
+          "ok": true,
+          "detail": "off"
+        }
+      },
+      "values": {
+        "status": [
+          "config: /home/goku/.config/hypr",
+          "theme: Violet Bloom (violet-bloom)",
+          "animation: fluid",
+          "glass: off",
+          "game-mode: off",
+          "wallpaper: /home/goku/Pictures/Wallpapers/91.png",
+          "current: /home/goku/.config/hypr/rice/current/state.lua (in sync)",
+          "plugins-loaded: scrolloverview"
+        ],
+        "plugins": [
+          "scrolloverview"
+        ],
+        "pids": {
+          "waybar": [
+            152350
+          ],
+          "mako": [
+            152351
+          ]
+        },
+        "expected": {
+          "waybar_accent": "#b98cff",
+          "foot": {
+            "regular1": "#ff7eb6",
+            "regular2": "#8fe8c4",
+            "regular3": "#ffe08a"
+          },
+          "mako": {
+            "bg": "#12092e",
+            "text": "#f0e8ff",
+            "border": "#b98cff"
+          },
+          "foto": {
+            "bg": "#170d3a",
+            "fg": "#f0e8ff",
+            "sel": "#b98cff",
+            "accent": "#f0a6d8",
+            "border": "#b98cff"
+          },
+          "state": {
+            "active_border": "#b98cff",
+            "inactive_border": "#57489c"
+          }
+        },
+        "waybar_accent_px": 700,
+        "foot_regular1_px": 456,
+        "foot_regular2_px": 456,
+        "foot_regular3_px": 456,
+        "mako_bg_px": 22225,
+        "mako_text_px": 335,
+        "mako_border_px": 1561,
+        "foto_bg_px": 112245,
+        "foto_fg_px": 353,
+        "foto_sel_px": 25116,
+        "foto_border_px": 25116,
+        "tokyo_bar_accent_px": 707
+      }
+    },
+    {
+      "phase": "hyprliquid",
+      "checks": {
+        "glass_set_exit": {
+          "ok": true,
+          "detail": ""
+        },
+        "status_glass_hyprliquid": {
+          "ok": true,
+          "detail": "hyprliquid"
+        },
+        "plugins_expected": {
+          "ok": true,
+          "detail": "['hyprliquid', 'scrolloverview']"
+        },
+        "plugins_forbidden": {
+          "ok": true,
+          "detail": "['hyprliquid', 'scrolloverview']"
+        },
+        "configerrors_empty": {
+          "ok": true,
+          "detail": ""
+        },
+        "waybar_pid_stable": {
+          "ok": true,
+          "detail": "[152350]"
+        },
+        "mako_pid_stable": {
+          "ok": true,
+          "detail": "[152351]"
+        },
+        "screenshot": {
+          "ok": true,
+          "detail": "/mnt/Movies/Obs/Hyprland-config/tests/evidence/phase6-live/glass-hyprliquid.png"
+        },
+        "waybar_visible_and_themed": {
+          "ok": true,
+          "detail": "#b98cff"
+        },
+        "foot_visible_and_themed_regular1": {
+          "ok": true,
+          "detail": "#ff7eb6"
+        },
+        "foot_visible_and_themed_regular2": {
+          "ok": true,
+          "detail": "#8fe8c4"
+        },
+        "foot_visible_and_themed_regular3": {
+          "ok": true,
+          "detail": "#ffe08a"
+        },
+        "mako_layer": {
+          "ok": true,
+          "detail": ""
+        },
+        "mako_bg_visible": {
+          "ok": true,
+          "detail": "#12092e"
+        },
+        "mako_text_visible": {
+          "ok": true,
+          "detail": "#f0e8ff"
+        },
+        "mako_border_visible": {
+          "ok": true,
+          "detail": "#b98cff"
+        },
+        "foto_layer": {
+          "ok": true,
+          "detail": "(576, 403, 768, 326)"
+        },
+        "foto_bg_visible": {
+          "ok": true,
+          "detail": "#170d3a"
+        },
+        "foto_fg_visible": {
+          "ok": true,
+          "detail": "#f0e8ff"
+        },
+        "foto_sel_visible": {
+          "ok": true,
+          "detail": "#b98cff"
+        },
+        "foto_border_visible": {
+          "ok": true,
+          "detail": "#b98cff"
+        },
+        "foto_closed": {
+          "ok": true,
+          "detail": "closed via Escape"
+        },
+        "mako_solid_theme_no_alpha": {
+          "ok": true,
+          "detail": "#12092e"
+        },
+        "mako_absent_from_hyprglass_layer_rules": {
+          "ok": true,
+          "detail": ""
+        },
+        "mako_absent_from_hyprliquid_layer_rules": {
+          "ok": true,
+          "detail": ""
+        }
+      },
+      "values": {
+        "status": [
+          "config: /home/goku/.config/hypr",
+          "theme: Violet Bloom (violet-bloom)",
+          "animation: fluid",
+          "glass: hyprliquid",
+          "game-mode: off",
+          "wallpaper: /home/goku/Pictures/Wallpapers/91.png",
+          "current: /home/goku/.config/hypr/rice/current/state.lua (in sync)",
+          "plugins-loaded: scrolloverview,hyprliquid"
+        ],
+        "plugins": [
+          "hyprliquid",
+          "scrolloverview"
+        ],
+        "pids": {
+          "waybar": [
+            152350
+          ],
+          "mako": [
+            152351
+          ]
+        },
+        "expected": {
+          "waybar_accent": "#b98cff",
+          "foot": {
+            "regular1": "#ff7eb6",
+            "regular2": "#8fe8c4",
+            "regular3": "#ffe08a"
+          },
+          "mako": {
+            "bg": "#12092e",
+            "text": "#f0e8ff",
+            "border": "#b98cff"
+          },
+          "foto": {
+            "bg": "#170d3a",
+            "fg": "#f0e8ff",
+            "sel": "#b98cff",
+            "accent": "#f0a6d8",
+            "border": "#b98cff"
+          },
+          "state": {
+            "active_border": "#b98cff",
+            "inactive_border": "#57489c"
+          }
+        },
+        "waybar_accent_px": 700,
+        "foot_regular1_px": 456,
+        "foot_regular2_px": 456,
+        "foot_regular3_px": 456,
+        "mako_bg_px": 21863,
+        "mako_text_px": 391,
+        "mako_border_px": 1561,
+        "foto_bg_px": 215993,
+        "foto_fg_px": 353,
+        "foto_sel_px": 25116,
+        "foto_border_px": 25116
+      }
+    },
+    {
+      "phase": "hyprglass",
+      "checks": {
+        "glass_set_exit": {
+          "ok": true,
+          "detail": ""
+        },
+        "status_glass_hyprglass": {
+          "ok": true,
+          "detail": "hyprglass"
+        },
+        "plugins_expected": {
+          "ok": true,
+          "detail": "['hyprglass', 'scrolloverview']"
+        },
+        "plugins_forbidden": {
+          "ok": true,
+          "detail": "['hyprglass', 'scrolloverview']"
+        },
+        "configerrors_empty": {
+          "ok": true,
+          "detail": ""
+        },
+        "waybar_pid_stable": {
+          "ok": true,
+          "detail": "[152350]"
+        },
+        "mako_pid_stable": {
+          "ok": true,
+          "detail": "[152351]"
+        },
+        "hyprglass_version_matches": {
+          "ok": true,
+          "detail": "match"
+        },
+        "opaque_app_class": {
+          "ok": true,
+          "detail": "RiceOpaque"
+        },
+        "opaque_app_tiled": {
+          "ok": true,
+          "detail": "False"
+        },
+        "opaque_repaint_frames": {
+          "ok": true,
+          "detail": "28"
+        },
+        "opaque_zero_win_draws": {
+          "ok": true,
+          "detail": "0"
+        },
+        "opaque_windows_whitelist_mode": {
+          "ok": true,
+          "detail": "{'enabled': False, 'active': True, 'reason': None}"
+        },
+        "glass_app_class": {
+          "ok": true,
+          "detail": "foot"
+        },
+        "glass_repaint_frames": {
+          "ok": true,
+          "detail": "30"
+        },
+        "glass_foot_win_draws_positive": {
+          "ok": true,
+          "detail": "30"
+        },
+        "glass_windows_feature_active": {
+          "ok": true,
+          "detail": "{'enabled': False, 'active': True, 'reason': None}"
+        },
+        "mako_solid_theme_no_alpha": {
+          "ok": true,
+          "detail": "#12092e"
+        },
+        "mako_absent_from_hyprglass_layer_rules": {
+          "ok": true,
+          "detail": ""
+        },
+        "mako_absent_from_hyprliquid_layer_rules": {
+          "ok": true,
+          "detail": ""
+        }
+      },
+      "values": {
+        "status": [
+          "config: /home/goku/.config/hypr",
+          "theme: Violet Bloom (violet-bloom)",
+          "animation: fluid",
+          "glass: hyprglass",
+          "game-mode: off",
+          "wallpaper: /home/goku/Pictures/Wallpapers/91.png",
+          "current: /home/goku/.config/hypr/rice/current/state.lua (in sync)",
+          "plugins-loaded: scrolloverview,hyprglass"
+        ],
+        "plugins": [
+          "hyprglass",
+          "scrolloverview"
+        ],
+        "pids": {
+          "waybar": [
+            152350
+          ],
+          "mako": [
+            152351
+          ]
+        },
+        "hyprglass_status": {
+          "schema": 1,
+          "version": "1.3.0",
+          "versionCheck": "match",
+          "active": true,
+          "shaders": "ready",
+          "itemProtocol": true,
+          "features": {
+            "windows": {
+              "enabled": false,
+              "active": true,
+              "reason": null
+            },
+            "layers": {
+              "enabled": true,
+              "active": true,
+              "reason": null
+            },
+            "popups": {
+              "enabled": true,
+              "active": true,
+              "reason": null
+            },
+            "subsurfaces": {
+              "enabled": false,
+              "active": false,
+              "reason": "disabled"
+            }
+          }
+        },
+        "opaque_client": {
+          "class": "RiceOpaque",
+          "title": "RiceOpaque",
+          "at": [
+            26,
+            70
+          ],
+          "size": [
+            1868,
+            992
+          ]
+        },
+        "opaque_stats": {
+          "monitor": "DP-1",
+          "frames": 28,
+          "win_draws": 0,
+          "layer_draws": 28,
+          "raw": "DP-1                 28          0            0         0         0          0         0           28          2         26           0          0            0           0           0          0           0           0        104         8.16        1.91           0             0              0              0"
+        },
+        "opaque_windows_feature": {
+          "enabled": false,
+          "active": true,
+          "reason": null
+        },
+        "glass_client": {
+          "class": "foot",
+          "title": "RiceTestFoot"
+        },
+        "glass_stats": {
+          "monitor": "DP-1",
+          "frames": 30,
+          "win_draws": 30,
+          "layer_draws": 30,
+          "raw": "DP-1                 30         30            0         1        29          0         0           30          3         27           0          0            0           0           0          0           0           0        108        72.58       57.64           0             0              0              0"
+        },
+        "glass_windows_feature": {
+          "enabled": false,
+          "active": true,
+          "reason": null
+        }
+      }
+    }
+  ],
+  "values": {
+    "initial_pids": {
+      "waybar": [
+        152350
+      ],
+      "mako": [
+        152351
+      ]
+    }
+  },
+  "final": {
+    "status": "config: /home/goku/.config/hypr\ntheme: Violet Bloom (violet-bloom)\nanimation: fluid\nglass: hyprglass\ngame-mode: off\nwallpaper: /home/goku/Pictures/Wallpapers/91.png\ncurrent: /home/goku/.config/hypr/rice/current/state.lua (in sync)\nplugins-loaded: scrolloverview,hyprglass\n",
+    "configerrors": "",
+    "plugins": [
+      "hyprglass",
+      "scrolloverview"
+    ],
+    "glass": "hyprglass",
+    "theme": "theme: Violet Bloom (violet-bloom)",
+    "wallpaper": "wallpaper: /home/goku/Pictures/Wallpapers/91.png",
+    "test_windows": [],
+    "active_ws": 2
+  }
+}

@@ -1,0 +1,6 @@
+
+Plugin scrolloverview by Vaxry, yayuuu:
+	Handle: 561a00c0cdf0
+	Version: 3f8df16649dc-dirty
+	Description: A plugin for an overview
+

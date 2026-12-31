@@ -1,0 +1,23 @@
+/* violet-bloom — generated; imported by ~/.config/hypr/waybar/style.css. */
+@define-color base #170d3a;
+@define-color mantle #12092e;
+@define-color crust #0b0520;
+@define-color surface0 #261758;
+@define-color surface1 #3a2a78;
+@define-color surface2 #57489c;
+@define-color text #f0e8ff;
+@define-color subtext #baa9e0;
+@define-color accent #b98cff;
+@define-color accent2 #f0a6d8;
+@define-color accent-fg #12092e;
+@define-color red #ff7eb6;
+@define-color green #8fe8c4;
+@define-color yellow #ffe08a;
+@define-color blue #8fa8ff;
+@define-color mauve #e29bf0;
+@define-color teal #7fe7e0;
+@define-color peach #ffb3c8;
+@define-color island-bg rgba(18, 9, 46, 0.12);
+@define-color island-border rgba(185, 140, 255, 0.34);
+@define-color island-glow rgba(185, 140, 255, 0.28);
+@define-color shadow rgba(5, 2, 16, 0.06);

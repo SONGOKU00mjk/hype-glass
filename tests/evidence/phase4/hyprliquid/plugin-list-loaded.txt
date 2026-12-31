@@ -1,0 +1,6 @@
+
+Plugin hyprliquid by zaregototsukai:
+	Handle: 55f2fd4f0db0
+	Version: 0.3.0
+	Description: Liquid Glass, Acrylic, Mica, and Aero material effects for Hyprland.
+

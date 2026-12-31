@@ -1,0 +1,34 @@
+Window 555d980931a0 -> Phase5TiledFoot:
+	mapped: 1
+	hidden: 0
+	visible: 1
+	acceptsInput: 1
+	at: 26,18
+	size: 902,984
+	workspace: 1 (1)
+	floating: 0
+	monitor: 0
+	class: foot
+	title: Phase5TiledFoot
+	initialClass: foot
+	initialTitle: Phase5TiledFoot
+	pid: 144076
+	xwayland: 0
+	pinned: 0
+	pinFullscreened: 0
+	fullscreen: 0
+	fullscreenClient: 0
+	fullscreenHandler: scrolling
+	allowedOverFullscreen: 1
+	grouped: 0
+	tags: hyprglass_enabled*
+	swallowing: 0
+	focusHistoryID: 0
+	inhibitingIdle: 0
+	xdgTag: 
+	xdgDescription: 
+	contentType: none
+	tearingHint: 0
+	stableID: 18000000
+
+

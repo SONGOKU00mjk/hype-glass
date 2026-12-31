@@ -1,0 +1,6 @@
+
+Plugin hyprglass by Hyprnux:
+	Handle: 5654954eb220
+	Version: 1.3.0
+	Description: Apple-style Liquid Glass effect
+

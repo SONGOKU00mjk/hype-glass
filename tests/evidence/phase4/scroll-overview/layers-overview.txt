@@ -1,0 +1,8 @@
+Monitor WAYLAND-1:
+	Layer level 0 (background):
+	Layer level 1 (bottom):
+	Layer level 2 (top):
+	Layer level 3 (overlay):
+
+
+

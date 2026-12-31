@@ -1,0 +1,13 @@
+# Plugin sources/build trees; only the prebuilt .so artifacts are committed
+tests/plugins/*/
+!tests/plugins/hyprglass/hyprglass.so
+!tests/plugins/hyprliquid/build/Release/libhyprliquid.so
+!tests/plugins/scroll-overview/scrolloverview.so
+
+# Local npm cache used by scripts/skills.sh (the host cache may be read-only)
+.npm-cache/
+node_modules/
+
+# Local deployment rollback snapshots and generated test temp dirs
+.backups/
+tests/tmp-*/

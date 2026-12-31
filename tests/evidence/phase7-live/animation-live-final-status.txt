@@ -1,0 +1,8 @@
+config: /home/goku/.config/hypr
+theme: Violet Bloom (violet-bloom)
+animation: fluid
+glass: hyprglass
+game-mode: off
+wallpaper: /home/goku/Pictures/Wallpapers/91.png
+current: /home/goku/.config/hypr/rice/current/state.lua (in sync)
+plugins-loaded: scrolloverview,hyprglass

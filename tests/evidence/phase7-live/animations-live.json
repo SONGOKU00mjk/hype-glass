@@ -1,0 +1,346 @@
+{
+  "checks": {
+    "minimal:set_exit": {
+      "ok": true,
+      "detail": ""
+    },
+    "minimal:state_is_minimal": {
+      "ok": true,
+      "detail": null
+    },
+    "minimal:current_in_sync": {
+      "ok": true,
+      "detail": null
+    },
+    "minimal:configerrors_empty": {
+      "ok": true,
+      "detail": ""
+    },
+    "minimal:animation_leaves_match": {
+      "ok": true,
+      "detail": ""
+    },
+    "showoff:set_exit": {
+      "ok": true,
+      "detail": ""
+    },
+    "showoff:state_is_showoff": {
+      "ok": true,
+      "detail": null
+    },
+    "showoff:current_in_sync": {
+      "ok": true,
+      "detail": null
+    },
+    "showoff:configerrors_empty": {
+      "ok": true,
+      "detail": ""
+    },
+    "showoff:animation_leaves_match": {
+      "ok": true,
+      "detail": ""
+    },
+    "fluid:set_exit": {
+      "ok": true,
+      "detail": ""
+    },
+    "fluid:state_is_fluid": {
+      "ok": true,
+      "detail": null
+    },
+    "fluid:current_in_sync": {
+      "ok": true,
+      "detail": null
+    },
+    "fluid:configerrors_empty": {
+      "ok": true,
+      "detail": ""
+    },
+    "fluid:animation_leaves_match": {
+      "ok": true,
+      "detail": ""
+    },
+    "workspace_restored": {
+      "ok": true,
+      "detail": "2 -> 2"
+    },
+    "final_animation_restored": {
+      "ok": true,
+      "detail": null
+    }
+  },
+  "phases": {
+    "minimal": {
+      "expected": {
+        "windows": {
+          "enabled": "1",
+          "speed": "1.20",
+          "bezier": "minimal_spring",
+          "style": "popin 95%"
+        },
+        "windowsMove": {
+          "enabled": "1",
+          "speed": "0.80",
+          "bezier": "minimal_ease",
+          "style": ""
+        },
+        "layers": {
+          "enabled": "1",
+          "speed": "1.20",
+          "bezier": "minimal_ease",
+          "style": "fade"
+        },
+        "fade": {
+          "enabled": "1",
+          "speed": "1.20",
+          "bezier": "minimal_ease",
+          "style": ""
+        },
+        "workspaces": {
+          "enabled": "1",
+          "speed": "1.60",
+          "bezier": "minimal_ease",
+          "style": "slide"
+        },
+        "border": {
+          "enabled": "1",
+          "speed": "1.80",
+          "bezier": "minimal_ease",
+          "style": ""
+        },
+        "zoomFactor": {
+          "enabled": "1",
+          "speed": "1.20",
+          "bezier": "minimal_ease",
+          "style": ""
+        }
+      },
+      "live": {
+        "windows": {
+          "bezier": "minimal_spring",
+          "enabled": "1",
+          "speed": "1.20",
+          "style": "popin 95%"
+        },
+        "windowsMove": {
+          "bezier": "minimal_ease",
+          "enabled": "1",
+          "speed": "0.80",
+          "style": ""
+        },
+        "layers": {
+          "bezier": "minimal_ease",
+          "enabled": "1",
+          "speed": "1.20",
+          "style": "fade"
+        },
+        "fade": {
+          "bezier": "minimal_ease",
+          "enabled": "1",
+          "speed": "1.20",
+          "style": ""
+        },
+        "workspaces": {
+          "bezier": "minimal_ease",
+          "enabled": "1",
+          "speed": "1.60",
+          "style": "slide"
+        },
+        "border": {
+          "bezier": "minimal_ease",
+          "enabled": "1",
+          "speed": "1.80",
+          "style": ""
+        },
+        "zoomFactor": {
+          "bezier": "minimal_ease",
+          "enabled": "1",
+          "speed": "1.20",
+          "style": ""
+        }
+      }
+    },
+    "showoff": {
+      "expected": {
+        "windows": {
+          "enabled": "1",
+          "speed": "3.80",
+          "bezier": "spring:showoff_spring_physics",
+          "style": "popin 80%"
+        },
+        "windowsMove": {
+          "enabled": "1",
+          "speed": "2.20",
+          "bezier": "showoff_ease",
+          "style": ""
+        },
+        "layers": {
+          "enabled": "1",
+          "speed": "3.80",
+          "bezier": "showoff_ease",
+          "style": "fade"
+        },
+        "fade": {
+          "enabled": "1",
+          "speed": "3.80",
+          "bezier": "showoff_ease",
+          "style": ""
+        },
+        "workspaces": {
+          "enabled": "1",
+          "speed": "4.80",
+          "bezier": "showoff_ease",
+          "style": "slide"
+        },
+        "border": {
+          "enabled": "1",
+          "speed": "5.60",
+          "bezier": "showoff_ease",
+          "style": ""
+        },
+        "zoomFactor": {
+          "enabled": "1",
+          "speed": "3.80",
+          "bezier": "showoff_ease",
+          "style": ""
+        }
+      },
+      "live": {
+        "windows": {
+          "bezier": "spring:showoff_spring_physics",
+          "enabled": "1",
+          "speed": "3.80",
+          "style": "popin 80%"
+        },
+        "windowsMove": {
+          "bezier": "showoff_ease",
+          "enabled": "1",
+          "speed": "2.20",
+          "style": ""
+        },
+        "layers": {
+          "bezier": "showoff_ease",
+          "enabled": "1",
+          "speed": "3.80",
+          "style": "fade"
+        },
+        "fade": {
+          "bezier": "showoff_ease",
+          "enabled": "1",
+          "speed": "3.80",
+          "style": ""
+        },
+        "workspaces": {
+          "bezier": "showoff_ease",
+          "enabled": "1",
+          "speed": "4.80",
+          "style": "slide"
+        },
+        "border": {
+          "bezier": "showoff_ease",
+          "enabled": "1",
+          "speed": "5.60",
+          "style": ""
+        },
+        "zoomFactor": {
+          "bezier": "showoff_ease",
+          "enabled": "1",
+          "speed": "3.80",
+          "style": ""
+        }
+      }
+    },
+    "fluid": {
+      "expected": {
+        "windows": {
+          "enabled": "1",
+          "speed": "2.20",
+          "bezier": "spring:fluid_spring_physics",
+          "style": "popin 90%"
+        },
+        "windowsMove": {
+          "enabled": "1",
+          "speed": "1.40",
+          "bezier": "fluid_ease",
+          "style": ""
+        },
+        "layers": {
+          "enabled": "1",
+          "speed": "2.20",
+          "bezier": "fluid_ease",
+          "style": "fade"
+        },
+        "fade": {
+          "enabled": "1",
+          "speed": "2.20",
+          "bezier": "fluid_ease",
+          "style": ""
+        },
+        "workspaces": {
+          "enabled": "1",
+          "speed": "3.00",
+          "bezier": "fluid_ease",
+          "style": "slide"
+        },
+        "border": {
+          "enabled": "1",
+          "speed": "3.40",
+          "bezier": "fluid_ease",
+          "style": ""
+        },
+        "zoomFactor": {
+          "enabled": "1",
+          "speed": "2.20",
+          "bezier": "fluid_ease",
+          "style": ""
+        }
+      },
+      "live": {
+        "windows": {
+          "bezier": "spring:fluid_spring_physics",
+          "enabled": "1",
+          "speed": "2.20",
+          "style": "popin 90%"
+        },
+        "windowsMove": {
+          "bezier": "fluid_ease",
+          "enabled": "1",
+          "speed": "1.40",
+          "style": ""
+        },
+        "layers": {
+          "bezier": "fluid_ease",
+          "enabled": "1",
+          "speed": "2.20",
+          "style": "fade"
+        },
+        "fade": {
+          "bezier": "fluid_ease",
+          "enabled": "1",
+          "speed": "2.20",
+          "style": ""
+        },
+        "workspaces": {
+          "bezier": "fluid_ease",
+          "enabled": "1",
+          "speed": "3.00",
+          "style": "slide"
+        },
+        "border": {
+          "bezier": "fluid_ease",
+          "enabled": "1",
+          "speed": "3.40",
+          "style": ""
+        },
+        "zoomFactor": {
+          "bezier": "fluid_ease",
+          "enabled": "1",
+          "speed": "2.20",
+          "style": ""
+        }
+      }
+    }
+  },
+  "original_animation": "fluid",
+  "original_workspace": 2
+}

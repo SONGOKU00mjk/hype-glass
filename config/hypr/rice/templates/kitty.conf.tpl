@@ -1,0 +1,33 @@
+# {{theme_id}} — generated; included by ~/.config/hypr/kitty/kitty.conf.
+foreground #{{text}}
+background #{{base}}
+selection_background #{{accent}}
+selection_foreground #{{accent_fg}}
+cursor #{{accent}}
+cursor_text_color #{{base}}
+url_color #{{blue}}
+active_border_color #{{accent}}
+inactive_border_color #{{surface2}}
+active_tab_background #{{accent}}
+active_tab_foreground #{{accent_fg}}
+inactive_tab_background #{{mantle}}
+inactive_tab_foreground #{{subtext}}
+tab_bar_background #{{crust}}
+background_opacity {{foot_alpha_effective}}
+
+color0 #{{regular0}}
+color1 #{{regular1}}
+color2 #{{regular2}}
+color3 #{{regular3}}
+color4 #{{regular4}}
+color5 #{{regular5}}
+color6 #{{regular6}}
+color7 #{{regular7}}
+color8 #{{bright0}}
+color9 #{{bright1}}
+color10 #{{bright2}}
+color11 #{{bright3}}
+color12 #{{bright4}}
+color13 #{{bright5}}
+color14 #{{bright6}}
+color15 #{{bright7}}

@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+# hypr-rice-menu — Foto script-mode picker backend + hub + keybind cheat sheet.
+# Foto invokes this with FOTO_RETV/ROFI_RETV (0 initial, 1 preview callback) and
+# FOTO_INFO/ROFI_INFO ('<prefix>:<id>'). Selection is printed by Foto on Enter;
+# on Esc the wrapper in `hypr-rice menu` restores the saved snapshot.
+set -euo pipefail
+shopt -u patsub_replacement 2>/dev/null || true
+
+SCRIPT_PATH="$(readlink -f -- "${BASH_SOURCE[0]}")"
+SCRIPT_DIR="$(dirname -- "$SCRIPT_PATH")"
+CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+if [[ -n "${HYPR_RICE_CONFIG_DIR:-}" ]]; then
+  CONFIG_DIR="$(cd -- "$HYPR_RICE_CONFIG_DIR" && pwd)"
+elif [[ "$SCRIPT_DIR" == */config/bin ]]; then
+  CONFIG_DIR="$(cd -- "$SCRIPT_DIR/../hypr" && pwd)"
+else
+  CONFIG_DIR="$CONFIG_HOME/hypr"
+fi
+RICE_DIR="$CONFIG_DIR/rice"
+THEMES_DIR="$RICE_DIR/themes"
+ANIM_DIR="$RICE_DIR/animations"
+GLASS_DIR="$RICE_DIR/glass"
+STATE_DIR="$RICE_DIR/state"
+RICE="${HYPR_RICE_BIN:-$SCRIPT_DIR/hypr-rice}"
+FOTO_BIN="${FOTO_BIN:-$(command -v foto 2>/dev/null || true)}"
+
+die() { printf 'hypr-rice-menu: %s\n' "$*" >&2; exit 1; }
+
+if [[ "${1:-}" == "cheatsheet" ]]; then
+  if [[ -z "$FOTO_BIN" || ! -x "$FOTO_BIN" ]]; then FOTO_BIN="$(command -v foto 2>/dev/null || true)"; fi
+  [[ -n "$FOTO_BIN" && -x "$FOTO_BIN" ]] || die "foto binary not found"
+  cfg="$CONFIG_DIR/foto/config.toml"
+  keys=$'Super + H/J/K/L, arrows\tFocus left/down/up/right\nSuper + Ctrl + H/J/K/L, arrows\tMove window\nSuper + U / I, PgUp/PgDn\tPrevious / next workspace\nSuper + 1..9\tSwitch workspace\nSuper + Shift + 1..9\tMove window to workspace\nSuper + O\tToggle ScrollOverview\nSuper + T/A/D/E/B/G\tTerminal / launcher / clipboard / files / browser / irori\nSuper + Q / V / W / C\tClose / float / tab group / center column\nSuper + R / F\tCycle column width / full width\nSuper + Shift + F\tToggle fullscreen\nPrint, Ctrl+Print, Alt+Print\tScreenshot region / screen / window\nSuper + Shift + T/A/X\tTheme / animation / glass pickers\nSuper + Shift + Space / G\tFoto hub / game mode toggle\nSuper + Shift + Slash / P / E\tCheat sheet / monitors off / exit session'
+  if [[ -f "$cfg" ]]; then
+    printf '%s\n' "$keys" | "$FOTO_BIN" --config "$cfg" --dmenu --prompt "Keybinds" >/dev/null 2>&1 || true
+  else
+    printf '%s\n' "$keys" | "$FOTO_BIN" --dmenu --prompt "Keybinds" >/dev/null 2>&1 || true
+  fi
+  exit 0
+fi
+
+MENU="${HYPR_RICE_MENU:-${1:-theme}}"
+RETV="${ROFI_RETV:-${FOTO_RETV:-0}}"
+INFO="${ROFI_INFO:-${FOTO_INFO:-}}"
+
+case "$MENU" in
+  theme|themes) MENU=theme; META="$THEMES_DIR/index.tsv"; PROMPT="Themes"; PREFIX="theme"; UNIT="theme" ;;
+  animation|animations) MENU=animation; META="$ANIM_DIR/meta.tsv"; PROMPT="Animations"; PREFIX="animation"; UNIT="animation" ;;
+  glass) MENU=glass; META="$GLASS_DIR/meta.tsv"; PROMPT="Glass engine"; PREFIX="glass"; UNIT="glass" ;;
+  hub) MENU=hub ;;
+  *) die "unknown HYPR_RICE_MENU=$MENU" ;;
+esac
+mkdir -p "$STATE_DIR"
+
+if [[ "$MENU" != hub ]]; then
+  [[ -f "$META" ]] || die "missing metadata file: $META"
+  active="$("$RICE" "$UNIT" current 2>/dev/null || true)"
+  ANCHOR_FILE="$STATE_DIR/.menu-$MENU.anchor"
+  if [[ "$RETV" == "0" ]]; then
+    printf '%s\n' "$active" > "$ANCHOR_FILE"
+    anchor="$active"
+  else
+    anchor="$(head -n 1 "$ANCHOR_FILE" 2>/dev/null || true)"
+    [[ -n "$anchor" ]] || anchor="$active"
+  fi
+  if [[ "$RETV" == "1" && -n "$INFO" ]]; then
+    case "$INFO" in
+      theme:*) id="${INFO#theme:}"; if [[ "$id" != "$("$RICE" theme current 2>/dev/null || true)" ]]; then "$RICE" theme set "$id" >/dev/null 2>&1 || true; fi ;;
+      animation:*) id="${INFO#animation:}"; if [[ "$id" != "$("$RICE" animation current 2>/dev/null || true)" ]]; then "$RICE" animation set "$id" >/dev/null 2>&1 || true; fi ;;
+      glass:*) id="${INFO#glass:}"; if [[ "$id" != "$("$RICE" glass current 2>/dev/null || true)" ]]; then "$RICE" glass set "$id" >/dev/null 2>&1 || true; fi ;;
+    esac
+  fi
+  active="$("$RICE" "$UNIT" current 2>/dev/null || true)"
+  active_label="$(awk -F '\t' -v id="$active" '$1 == id { print $2; exit }' "$META")"
+  printf '\000prompt\037%s  ·  active: %s\n' "$PROMPT" "${active_label:-$active}"
+  printf '\000no-custom\037true\n'
+  if [[ "$RETV" != "0" ]]; then printf '\000keep-selection\037true\n'; fi
+  while IFS=$'\t' read -r id name tagline _; do
+    [[ -n "$id" ]] || continue
+    if [[ "$id" == "$anchor" ]]; then
+      printf '* %s  ·  %s\000info\037%s:%s\000meta\037%s %s\n' "$name" "$tagline" "$PREFIX" "$id" "$id" "$name"
+    else
+      printf '%s  ·  %s\000info\037%s:%s\000meta\037%s %s\n' "$name" "$tagline" "$PREFIX" "$id" "$id" "$name"
+    fi
+  done < "$META"
+else
+  printf '\000prompt\037%s\n' "Hypr Glass Hub"
+  printf '\000no-custom\037true\n'
+  if [[ "$RETV" != "0" ]]; then printf '\000keep-selection\037true\n'; fi
+  while IFS=$'\t' read -r resource label desc; do
+    printf '%s  ·  %s\000info\037hub:%s\n' "$label" "$desc" "$resource"
+  done <<'EOF'
+theme	Themes	live palette + wallpaper + apps
+animation	Animations	minimal / fluid / aurora / kinetic / showoff
+glass	Glass engine	HyprGlass / HyprLiquid / Off
+game	Game mode	toggle on/off
+EOF
+fi

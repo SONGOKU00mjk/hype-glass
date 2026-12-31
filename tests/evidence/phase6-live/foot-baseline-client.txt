@@ -1,0 +1,1 @@
+client 0x55b4289903e0 foot | RiceTestFoot | ws 9 | at [26, 70] size [1868, 992]

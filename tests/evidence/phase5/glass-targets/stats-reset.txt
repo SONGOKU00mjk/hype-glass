@@ -1,0 +1,2 @@
+hyprglass: counters reset
+

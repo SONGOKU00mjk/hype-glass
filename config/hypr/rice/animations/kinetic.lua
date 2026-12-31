@@ -1,0 +1,15 @@
+-- Animation preset: kinetic — snappy spring pop-in and quick slidefade.
+hl.config({ animations = { enabled = true } })
+hl.curve("kinetic_ease", { type = "bezier", points = { {0.2, 0.8}, {0.2, 1.0} } })
+hl.curve("kinetic_bounce", { type = "bezier", points = { {0.34, 1.56}, {0.64, 1.0} } })
+hl.curve("kinetic_spring_physics", { type = "spring", mass = 1, stiffness = 210, damping = 14 })
+
+hl.animation({ leaf = "windows", enabled = true, speed = 2.0, spring = "kinetic_spring_physics", style = "popin 82%" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 1.2, bezier = "kinetic_ease", style = "popin 92%" })
+hl.animation({ leaf = "windowsMove", enabled = true, speed = 1.1, bezier = "kinetic_ease" })
+hl.animation({ leaf = "layers", enabled = true, speed = 1.6, bezier = "kinetic_bounce", style = "popin 94%" })
+hl.animation({ leaf = "fade", enabled = true, speed = 1.4, bezier = "kinetic_ease" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 2.0, bezier = "kinetic_bounce", style = "slidefade 12%" })
+hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 2.0, bezier = "kinetic_bounce", style = "slidefadevert 12%" })
+hl.animation({ leaf = "border", enabled = true, speed = 2.0, bezier = "kinetic_ease" })
+hl.animation({ leaf = "zoomFactor", enabled = true, speed = 1.6, bezier = "kinetic_ease" })

@@ -1,0 +1,34 @@
+Window 56549645fa50 -> GlassTest:
+	mapped: 1
+	hidden: 0
+	visible: 1
+	acceptsInput: 1
+	at: 127,260
+	size: 700,500
+	workspace: 1 (1)
+	floating: 1
+	monitor: 0
+	class: hypr-rice-test
+	title: GlassTest
+	initialClass: hypr-rice-test
+	initialTitle: GlassTest
+	pid: 129409
+	xwayland: 0
+	pinned: 0
+	pinFullscreened: 0
+	fullscreen: 0
+	fullscreenClient: 0
+	fullscreenHandler: default
+	allowedOverFullscreen: 1
+	grouped: 0
+	tags: 
+	swallowing: 0
+	focusHistoryID: 0
+	inhibitingIdle: 0
+	xdgTag: 
+	xdgDescription: 
+	contentType: none
+	tearingHint: 0
+	stableID: 18000000
+
+

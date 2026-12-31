@@ -1,0 +1,58 @@
+# Foto — launcher and state pickers for the Hypr Glass rice.
+# Explicit path: foto --config ~/.config/hypr/foto/config.toml
+
+[general]
+default_mode = "drun"
+terminal = "foot -c ~/.config/hypr/foot/foot.ini"
+modes = ["drun", "script"]
+theme_rasi = "~/.config/hypr/rice/current/foto.rasi"
+
+[layout]
+width = "40%"
+lines = 8
+anchor = "center"
+preset = "grid-split"
+font = "JetBrainsMono Nerd Font"
+font_size = 16.0
+padding = 12.0
+border_width = 1.0
+border_radius = 8.0
+background_opacity = 0.95
+
+[colors]
+# Fallback palette; the active .rasi theme takes over on launch.
+background = "#1e1e2e"
+foreground = "#cdd6f4"
+selection_background = "#45475a"
+selection_foreground = "#cdd6f4"
+border = "#45475a"
+highlight = "#f9e2af"
+
+[matching]
+mode = "fuzzy"
+case = "smart"
+
+[modes.drun]
+prompt = "Applications"
+
+[modes.dmenu]
+prompt = ""
+
+[script]
+command = "$HOME/.local/bin/hypr-rice-menu"
+prompt = "Hypr Glass"
+
+[keybindings]
+up = ["Up", "ctrl+p", "ctrl+k"]
+down = ["Down", "ctrl+n", "ctrl+j"]
+page-up = ["PageUp"]
+page-down = ["PageDown"]
+home = ["Home"]
+end = ["End"]
+accept = ["Enter"]
+cancel = ["Escape"]
+mode-next = ["Tab", "ctrl+Tab"]
+mode-prev = ["shift+Tab", "ctrl+shift+Tab"]
+inspect = ["Space"]
+sort-next = ["ctrl+s"]
+toggle-hidden = ["ctrl+h"]

@@ -1,0 +1,14 @@
+initial pids {'waybar': [152350], 'mako': [152351]} original_ws 2 plugins ['hyprglass', 'scrolloverview']
+=== baseline ===
+=== test-window ===
+=== game-on ===
+game-on timeline {"events": [{"t": 0.0, "event": "state", "value": "on"}, {"t": 0.0, "event": "waybar_visible", "value": true}, {"t": 0.0, "event": "mako_dnd", "value": false}, {"t": 0.393, "event": "waybar_visible", "value": false}, {"t": 0.565, "event": "toast_game_on", "value": true}, {"t": 2.743, "event": "mako_dnd", "value": true}, {"t": 2.743, "event": "mako_dnd_on", "value": true}], "first_toast": 0.5652523379976628, "first_dnd": 2.742989894002676, "first_toast_raw": "[\n  {\n    \"id\": 28,\n    \"app_name\": \"Hypr Glass\",\n    \"app_icon\": null,\n    \"category\": null,\n    \"desktop_entry\": null,\n    \"summary\": \"GAME ON\",\n    \"body\": \"Desktop effects off; VRR + tearing enabled\",\n    \"urgency\": \"normal\",\n    \"actions\": {}\n  }\n]\n", "samples": 50, "duration": 2.748}
+=== game-off ===
+=== summary ===
+baseline     PASS
+test-window  PASS
+game-on      PASS
+game-off     PASS
+final state=off glass=hyprglass plugins=['hyprglass', 'scrolloverview'] configerrors_empty=True ws=2
+ALL CHECKS PASSED
+cleanup: restoring resolve_binds_by_sym false

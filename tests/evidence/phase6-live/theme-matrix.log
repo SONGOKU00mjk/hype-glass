@@ -1,0 +1,26 @@
+initial pids waybar=[152350] mako=[152351] wally=[152361] original_ws=2
+pre-loop survivor foot pid=177240
+=== theme cappuccino ===
+  checks: ok theme_set_exit, ok foot_survived_theme_switch, ok status_theme, ok status_current_in_sync, ok configerrors_empty, ok waybar_pid_stable, ok mako_pid_stable, ok active_border_matches, ok inactive_border_matches, ok wallpaper_file_exists, ok wallpaper_applied, ok mako_layer, ok screenshot, ok waybar_accent_visible, ok foot_regular1_visible, ok foot_regular2_visible, ok foot_regular3_visible, ok mako_bg_visible, ok mako_text_visible, ok mako_border_visible, ok foto_layer, ok foto_bg_visible, ok foto_fg_visible, ok foto_sel_visible, ok foto_border_visible, ok foto_closed_on_escape
+=== theme mocha ===
+  checks: ok theme_set_exit, ok foot_survived_theme_switch, ok status_theme, ok status_current_in_sync, ok configerrors_empty, ok waybar_pid_stable, ok mako_pid_stable, ok active_border_matches, ok inactive_border_matches, ok wallpaper_file_exists, ok wallpaper_applied, ok mako_layer, ok screenshot, ok waybar_accent_visible, ok foot_regular1_visible, ok foot_regular2_visible, ok foot_regular3_visible, ok mako_bg_visible, ok mako_text_visible, ok mako_border_visible, ok foto_layer, ok foto_bg_visible, ok foto_fg_visible, ok foto_sel_visible, ok foto_border_visible, ok foto_closed_on_escape
+=== theme mauve ===
+  checks: ok theme_set_exit, ok foot_survived_theme_switch, ok status_theme, ok status_current_in_sync, ok configerrors_empty, ok waybar_pid_stable, ok mako_pid_stable, ok active_border_matches, ok inactive_border_matches, ok wallpaper_file_exists, ok wallpaper_applied, ok mako_layer, ok screenshot, ok waybar_accent_visible, ok foot_regular1_visible, ok foot_regular2_visible, ok foot_regular3_visible, ok mako_bg_visible, ok mako_text_visible, ok mako_border_visible, ok foto_layer, ok foto_bg_visible, ok foto_fg_visible, ok foto_sel_visible, ok foto_border_visible, ok foto_closed_on_escape
+=== theme tokyo-night ===
+  checks: ok theme_set_exit, ok foot_survived_theme_switch, ok status_theme, ok status_current_in_sync, ok configerrors_empty, ok waybar_pid_stable, ok mako_pid_stable, ok active_border_matches, ok inactive_border_matches, ok wallpaper_file_exists, ok wallpaper_applied, ok mako_layer, ok screenshot, ok waybar_accent_visible, ok foot_regular1_visible, ok foot_regular2_visible, ok foot_regular3_visible, ok mako_bg_visible, ok mako_text_visible, ok mako_border_visible, ok foto_layer, ok foto_bg_visible, ok foto_fg_visible, ok foto_sel_visible, ok foto_border_visible, ok foto_closed_on_escape
+=== theme neon-tide ===
+  checks: ok theme_set_exit, ok foot_survived_theme_switch, ok status_theme, ok status_current_in_sync, ok configerrors_empty, ok waybar_pid_stable, ok mako_pid_stable, ok active_border_matches, ok inactive_border_matches, ok wallpaper_file_exists, ok wallpaper_applied, ok mako_layer, ok screenshot, ok waybar_accent_visible, ok foot_regular1_visible, ok foot_regular2_visible, ok foot_regular3_visible, ok mako_bg_visible, ok mako_text_visible, ok mako_border_visible, ok foto_layer, ok foto_bg_visible, ok foto_fg_visible, ok foto_sel_visible, ok foto_border_visible, ok foto_closed_on_escape
+=== theme violet-bloom ===
+  checks: ok theme_set_exit, ok foot_survived_theme_switch, ok status_theme, ok status_current_in_sync, ok configerrors_empty, ok waybar_pid_stable, ok mako_pid_stable, ok active_border_matches, ok inactive_border_matches, ok wallpaper_file_exists, ok wallpaper_applied, ok mako_layer, ok screenshot, ok waybar_accent_visible, ok foot_regular1_visible, ok foot_regular2_visible, ok foot_regular3_visible, ok mako_bg_visible, ok mako_text_visible, ok mako_border_visible, ok foto_layer, ok foto_bg_visible, ok foto_fg_visible, ok foto_sel_visible, ok foto_border_visible, ok foto_closed_on_escape
+=== theme cobalt-noir ===
+  checks: ok theme_set_exit, ok foot_survived_theme_switch, ok status_theme, ok status_current_in_sync, ok configerrors_empty, ok waybar_pid_stable, ok mako_pid_stable, ok active_border_matches, ok inactive_border_matches, ok wallpaper_file_exists, ok wallpaper_applied, ok mako_layer, ok screenshot, ok waybar_accent_visible, ok foot_regular1_visible, ok foot_regular2_visible, ok foot_regular3_visible, ok mako_bg_visible, ok mako_text_visible, ok mako_border_visible, ok foto_layer, ok foto_bg_visible, ok foto_fg_visible, ok foto_sel_visible, ok foto_border_visible, ok foto_closed_on_escape
+=== summary ===
+cappuccino   PASS
+mocha        PASS
+mauve        PASS
+tokyo-night  PASS
+neon-tide    PASS
+violet-bloom PASS
+cobalt-noir  PASS
+final status: theme ok=True current ok=True configerrors ok=True wallpaper ok=True ws=2
+ALL CHECKS PASSED

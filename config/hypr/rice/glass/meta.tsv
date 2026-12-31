@@ -1,0 +1,3 @@
+hyprglass	HyprGlass	true refraction glass engine (default)
+hyprliquid	HyprLiquid	liquid_glass material engine
+off	Off	no glass; native blur stays off

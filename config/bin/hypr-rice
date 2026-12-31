@@ -1,0 +1,790 @@
+#!/usr/bin/env bash
+# hypr-rice — single state owner/switcher for the Hypr Glass rice.
+# State files live in rice/state/; generated snippets in rice/current/.
+# State changes validate input, write atomically, render, reload Hyprland only
+# when connected to a live session, verify configerrors, and roll back on failure.
+set -euo pipefail
+shopt -u patsub_replacement 2>/dev/null || true
+
+SCRIPT_PATH="$(readlink -f -- "${BASH_SOURCE[0]}")"
+SCRIPT_DIR="$(dirname -- "$SCRIPT_PATH")"
+CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+if [[ -n "${HYPR_RICE_CONFIG_DIR:-}" ]]; then
+  CONFIG_DIR="$(cd -- "$HYPR_RICE_CONFIG_DIR" && pwd)"
+elif [[ "$SCRIPT_DIR" == */config/bin ]]; then
+  CONFIG_DIR="$(cd -- "$SCRIPT_DIR/../hypr" && pwd)"
+else
+  CONFIG_DIR="$CONFIG_HOME/hypr"
+fi
+RICE_DIR="$CONFIG_DIR/rice"
+THEMES_DIR="$RICE_DIR/themes"
+ANIM_DIR="$RICE_DIR/animations"
+GLASS_DIR="$RICE_DIR/glass"
+TEMPLATES_DIR="$RICE_DIR/templates"
+STATE_DIR="$RICE_DIR/state"
+CURRENT_DIR="$RICE_DIR/current"
+CURRENT_STATE="$CURRENT_DIR/state.lua"
+WALLPAPER_DIR="${WALLPAPER_DIR:-$HOME/Pictures/Wallpapers}"
+PLUGIN_DIR="${HYPR_RICE_PLUGIN_DIR:-$HOME/.local/lib/hypr-rice}"
+FOTO_BIN="${FOTO_BIN:-$(command -v foto 2>/dev/null || true)}"
+RICE_BIN="$SCRIPT_PATH"
+
+die() { printf 'hypr-rice: %s\n' "$*" >&2; exit 1; }
+info() { printf 'hypr-rice: %s\n' "$*" >&2; }
+
+ensure_dirs() { mkdir -p "$STATE_DIR" "$CURRENT_DIR"; }
+
+state_read() {
+  local file="$STATE_DIR/$1" line
+  [[ -f "$file" ]] || return 0
+  IFS= read -r line < "$file" || true
+  printf '%s\n' "$line" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//'
+}
+state_write() {
+  local key="$1" value="$2" tmp
+  ensure_dirs
+  tmp="$STATE_DIR/.$key.tmp.$$"
+  printf '%s\n' "$value" > "$tmp"
+  mv -f -- "$tmp" "$STATE_DIR/$key"
+}
+
+acquire_lock() {
+  ensure_dirs
+  exec 9>"$STATE_DIR/.lock"
+  flock -n 9 || die "another switch is in progress"
+}
+
+theme_field() {
+  awk -F '\t' -v id="$1" -v n="$2" '$1 == id { print $n; exit }' "$THEMES_DIR/index.tsv" 2>/dev/null || true
+}
+theme_valid() {
+  [[ -n "${1:-}" && -f "$THEMES_DIR/$1/palette" ]] || return 1
+  awk -F '\t' -v id="$1" '$1 == id { found = 1 } END { exit !found }' "$THEMES_DIR/index.tsv"
+}
+theme_current() { local v; v="$(state_read theme)"; printf '%s\n' "${v:-violet-bloom}"; }
+theme_list() { awk -F '\t' '{ print $1 "\t" $2 "\t" $3 }' "$THEMES_DIR/index.tsv"; }
+
+animation_valid() { [[ -n "${1:-}" && -f "$ANIM_DIR/$1.lua" ]]; }
+animation_current() { local v; v="$(state_read animation)"; printf '%s\n' "${v:-fluid}"; }
+animation_list() { cat "$ANIM_DIR/meta.tsv"; }
+
+glass_valid() { [[ "${1:-}" == hyprglass || "${1:-}" == hyprliquid || "${1:-}" == off ]] && [[ -f "$GLASS_DIR/$1.lua" ]]; }
+glass_current() { local v; v="$(state_read glass)"; printf '%s\n' "${v:-off}"; }
+glass_list() { cat "$GLASS_DIR/meta.tsv"; }
+
+game_current() { local v; v="$(state_read game-mode)"; printf '%s\n' "${v:-off}"; }
+wallpaper_current() { state_read wallpaper; }
+
+resolve_wallpaper() {
+  local value="${1:-}"
+  [[ -n "$value" ]] || return 0
+  if [[ "$value" == /* ]]; then printf '%s\n' "$value"; else printf '%s/%s\n' "$WALLPAPER_DIR" "$value"; fi
+}
+
+css_rgba_parts() {
+  local value="$1"
+  if [[ "$value" =~ rgba\([[:space:]]*([0-9]+),[[:space:]]*([0-9]+),[[:space:]]*([0-9]+),[[:space:]]*([0-9.]+)[[:space:]]*\) ]]; then
+    CSS_R="$((10#${BASH_REMATCH[1]}))"
+    CSS_G="$((10#${BASH_REMATCH[2]}))"
+    CSS_B="$((10#${BASH_REMATCH[3]}))"
+    CSS_A="${BASH_REMATCH[4]}"
+  else
+    die "unsupported palette color: $value"
+  fi
+}
+css_rgba_hexalpha() {
+  css_rgba_parts "$1"
+  local ah; ah="$(awk -v a="$CSS_A" 'BEGIN { printf "%02x", int(a * 255 + 0.5) }')"
+  printf '%02x%02x%02x%s' "$CSS_R" "$CSS_G" "$CSS_B" "$ah"
+}
+css_rgba_hypr() { printf 'rgba(%s)' "$(css_rgba_hexalpha "$1")"; }
+css_rgba_0x() { printf '0x%s' "$(css_rgba_hexalpha "$1")"; }
+css_rgba_0x_alpha() {
+  local value="$1" alpha="$2" ah
+  css_rgba_parts "$value"
+  ah="$(awk -v a="$alpha" 'BEGIN { printf "%02x", int(a * 255 + 0.5) }')"
+  printf '0x%02x%02x%02x%s' "$CSS_R" "$CSS_G" "$CSS_B" "$ah"
+}
+css_rgba_with_alpha() {
+  css_rgba_parts "$1"
+  printf 'rgba(%s, %s, %s, %s)' "$CSS_R" "$CSS_G" "$CSS_B" "$2"
+}
+hex_rgba() {
+  local hex="$1" alpha="$2" r g b
+  r=$((16#${hex:0:2})); g=$((16#${hex:2:2})); b=$((16#${hex:4:2}))
+  printf 'rgba(%d, %d, %d, %s)' "$r" "$g" "$b" "$alpha"
+}
+
+declare -A PAL=()
+load_palette() {
+  local id="$1" file="$THEMES_DIR/$1/palette" key val ref guard
+  [[ -f "$file" ]] || die "missing palette: $file"
+  PAL=()
+  while IFS='=' read -r key val || [[ -n "$key" ]]; do
+    [[ -n "$key" && "$key" != \#* ]] || continue
+    PAL["$key"]="$val"
+  done < "$file"
+  for key in "${!PAL[@]}"; do
+    val="${PAL[$key]}"; guard=0
+    while [[ "$val" == \$* ]]; do
+      ref="${val#\$}"
+      [[ -n "${PAL[$ref]+x}" ]] || die "palette $file: unknown token $val (in $key)"
+      val="${PAL[$ref]}"; guard=$((guard + 1))
+      (( guard < 20 )) || die "palette $file: reference cycle at $key"
+    done
+    PAL["$key"]="$val"
+  done
+  PAL[theme_id]="$id"
+  PAL[theme_name]="$(theme_field "$id" 2)"
+  PAL[shadow_hypr]="$(css_rgba_hypr "${PAL[shadow]}")"
+  PAL[island_bg_0x]="$(css_rgba_0x "${PAL[island_bg]}")"
+  PAL[island_bg_rgba]="$(css_rgba_hypr "${PAL[island_bg]}")"
+}
+
+render_template() {
+  local tmpl="$1" text key needle repl
+  [[ -f "$tmpl" ]] || die "missing template: $tmpl"
+  text="$(<"$tmpl")"
+  for key in "${!PAL[@]}"; do
+    needle="{{$key}}"
+    repl="${PAL[$key]}"
+    text="${text//"$needle"/$repl}"
+  done
+  printf '%s\n' "$text"
+}
+
+render_state() {
+  local theme animation glass game_mode wallpaper tmp
+  theme="$(state_read theme)"; animation="$(state_read animation)"
+  glass="$(state_read glass)"; game_mode="$(state_read game-mode)"
+  wallpaper="$(state_read wallpaper)"
+  [[ -n "$theme" ]] || die "state theme is empty"
+  theme_valid "$theme" || die "invalid state theme: $theme"
+  animation_valid "$animation" || die "invalid state animation: $animation"
+  glass_valid "$glass" || die "invalid state glass: $glass"
+  [[ "$game_mode" == on || "$game_mode" == off ]] || die "invalid state game-mode: $game_mode"
+  [[ -n "$wallpaper" ]] || die "state wallpaper is empty"
+  [[ -f "$TEMPLATES_DIR/theme.lua.tpl" ]] || die "missing theme template"
+  [[ -f "$TEMPLATES_DIR/game-off.lua.tpl" && -f "$TEMPLATES_DIR/game-on.lua.tpl" ]] || die "missing game template"
+  local surface
+  for surface in foot.ini mako-theme.conf waybar.css foto.rasi kitty.conf; do
+    [[ -f "$TEMPLATES_DIR/$surface.tpl" ]] || die "missing surface template: $surface.tpl"
+  done
+  ensure_dirs
+  load_palette "$theme"
+  # Glass theme follows the palette mode (cappuccino is prefer-light).
+  local theme_mode
+  theme_mode="$(theme_field "$theme" 7)"
+  theme_mode="${theme_mode#prefer-}"
+  [[ "$theme_mode" == "light" || "$theme_mode" == "dark" ]] || theme_mode="dark"
+  PAL[theme_mode]="$theme_mode"
+  # Glass-active surfaces must stay translucent enough for the plugin material
+  # to show through (glass is drawn under client/layer content), while off and
+  # game mode keep the solid palette fallbacks.
+  local glass_active=0
+  [[ "$glass" != "off" && "$game_mode" == "off" ]] && glass_active=1
+  if [[ "$glass_active" -eq 1 ]]; then
+    PAL[island_bg_waybar]="$(css_rgba_with_alpha "${PAL[island_bg]}" 0.12)"
+    PAL[shadow_waybar]="$(css_rgba_with_alpha "${PAL[shadow]}" 0.06)"
+    PAL[foot_alpha_effective]="0.35"
+    PAL[glass_tint_0x]="$(css_rgba_0x_alpha "${PAL[island_bg]}" 0.66)"
+    PAL[liquid_tint_rgba]="$(css_rgba_with_alpha "${PAL[island_bg]}" 0.52)"
+    PAL[foto_bg]="$(hex_rgba "${PAL[base]}" 0.12)"
+    PAL[foto_border]="rgba(0, 0, 0, 0)"
+  else
+    PAL[island_bg_waybar]="${PAL[island_bg]}"
+    PAL[shadow_waybar]="${PAL[shadow]}"
+    PAL[foot_alpha_effective]="${PAL[foot_alpha]}"
+    PAL[glass_tint_0x]="${PAL[island_bg_0x]}"
+    PAL[liquid_tint_rgba]="${PAL[island_bg_rgba]}"
+    PAL[foto_bg]="#${PAL[base]}"
+    PAL[foto_border]="#${PAL[accent]}"
+  fi
+  local state_tmp="$CURRENT_DIR/.state.lua.tmp.$$"
+  local foot_tmp="$CURRENT_DIR/.foot.ini.tmp.$$"
+  local mako_tmp="$CURRENT_DIR/.mako-theme.conf.tmp.$$"
+  local waybar_tmp="$CURRENT_DIR/.waybar.css.tmp.$$"
+  local foto_tmp="$CURRENT_DIR/.foto.rasi.tmp.$$"
+  local kitty_tmp="$CURRENT_DIR/.kitty.conf.tmp.$$"
+  {
+    printf '%s\n' "-- hypr-rice generated state — do not edit; rendered from rice/state/."
+    printf -- '-- hypr-rice state: theme=%s\n' "$theme"
+    printf -- '-- hypr-rice state: animation=%s\n' "$animation"
+    printf -- '-- hypr-rice state: glass=%s\n' "$glass"
+    printf -- '-- hypr-rice state: game-mode=%s\n' "$game_mode"
+    printf -- '-- hypr-rice state: wallpaper=%s\n' "$wallpaper"
+    if [[ "$game_mode" == on ]]; then
+      printf '\nlocal __hypr_rice_game_on = true\n'
+    else
+      printf '\nlocal __hypr_rice_game_on = false\n'
+    fi
+    printf '\n-- Theme: %s (%s)\n' "$theme" "$(theme_field "$theme" 2)"
+    render_template "$TEMPLATES_DIR/theme.lua.tpl"
+    printf '\n-- Animation: %s\n' "$animation"
+    render_template "$ANIM_DIR/$animation.lua"
+    printf '\n-- Glass engine: %s\n' "$glass"
+    render_template "$GLASS_DIR/$glass.lua"
+    printf '\n-- Game mode: %s\n' "$game_mode"
+    render_template "$TEMPLATES_DIR/game-$game_mode.lua.tpl"
+  } > "$state_tmp"
+  render_template "$TEMPLATES_DIR/foot.ini.tpl" > "$foot_tmp"
+  render_template "$TEMPLATES_DIR/mako-theme.conf.tpl" > "$mako_tmp"
+  render_template "$TEMPLATES_DIR/waybar.css.tpl" > "$waybar_tmp"
+  render_template "$TEMPLATES_DIR/foto.rasi.tpl" > "$foto_tmp"
+  render_template "$TEMPLATES_DIR/kitty.conf.tpl" > "$kitty_tmp"
+  mv -f -- "$state_tmp" "$CURRENT_STATE"
+  mv -f -- "$foot_tmp" "$CURRENT_DIR/foot.ini"
+  mv -f -- "$mako_tmp" "$CURRENT_DIR/mako-theme.conf"
+  mv -f -- "$waybar_tmp" "$CURRENT_DIR/waybar.css"
+  mv -f -- "$foto_tmp" "$CURRENT_DIR/foto.rasi"
+  mv -f -- "$kitty_tmp" "$CURRENT_DIR/kitty.conf"
+}
+
+current_state_value() {
+  [[ -f "$CURRENT_STATE" ]] || return 0
+  awk -v key="-- hypr-rice state: $1=" 'index($0, key) == 1 { print substr($0, length(key) + 1); exit }' "$CURRENT_STATE"
+}
+current_in_sync() {
+  [[ -f "$CURRENT_STATE" ]] || return 1
+  [[ "$(current_state_value theme)" == "$(theme_current)" ]] || return 1
+  [[ "$(current_state_value animation)" == "$(animation_current)" ]] || return 1
+  [[ "$(current_state_value glass)" == "$(glass_current)" ]] || return 1
+  [[ "$(current_state_value game-mode)" == "$(game_current)" ]] || return 1
+  [[ "$(current_state_value wallpaper)" == "$(wallpaper_current)" ]] || return 1
+}
+
+hypr_live() {
+  command -v hyprctl >/dev/null 2>&1 || return 1
+  [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]] || return 1
+  hyprctl version >/dev/null 2>&1
+}
+apps_live() {
+  [[ "${HYPR_RICE_RELOAD_APPS:-0}" == "1" ]] && return 0
+  [[ "$CONFIG_DIR" == "$CONFIG_HOME/hypr" ]]
+}
+configerrors_clean() {
+  local errors
+  errors="$(hyprctl configerrors 2>&1 || true)"
+  errors="$(printf '%s\n' "$errors" | sed '/^[[:space:]]*$/d')"
+  if [[ -n "$errors" ]]; then printf '%s\n' "$errors" >&2; return 1; fi
+  return 0
+}
+reload_hyprland() {
+  hypr_live || return 0
+  hyprctl reload >/dev/null 2>&1 || { info "hyprctl reload failed"; return 1; }
+  sleep 0.4
+  configerrors_clean || { info "configerrors after reload"; return 1; }
+}
+plugin_loaded() {
+  hypr_live || return 1
+  hyprctl plugin list 2>/dev/null | grep -q "^Plugin $1 "
+}
+wait_plugin_loaded() {
+  local name="$1" i
+  for i in $(seq 1 30); do plugin_loaded "$name" && return 0; sleep 0.1; done
+  return 1
+}
+wait_plugin_unloaded() {
+  local name="$1" i
+  for i in $(seq 1 30); do plugin_loaded "$name" || return 0; sleep 0.1; done
+  return 1
+}
+glass_expected() {
+  case "$1" in
+    hyprglass) wait_plugin_loaded hyprglass && wait_plugin_unloaded hyprliquid ;;
+    hyprliquid) wait_plugin_loaded hyprliquid && wait_plugin_unloaded hyprglass ;;
+    off) wait_plugin_unloaded hyprglass && wait_plugin_unloaded hyprliquid ;;
+    *) return 1 ;;
+  esac
+}
+plugin_so_path() {
+  case "$1" in
+    hyprglass) printf '%s\n' "${HYPR_RICE_HYPRGLASS_SO:-$PLUGIN_DIR/hyprglass.so}" ;;
+    hyprliquid) printf '%s\n' "${HYPR_RICE_HYPRLIQUID_SO:-$PLUGIN_DIR/libhyprliquid.so}" ;;
+    scrolloverview) printf '%s\n' "${HYPR_RICE_SCROLLOVERVIEW_SO:-$PLUGIN_DIR/scrolloverview.so}" ;;
+    *) return 1 ;;
+  esac
+}
+set_wallpaper_live() {
+  local wp="$1"
+  [[ -f "$wp" ]] || return 0
+  command -v wally >/dev/null 2>&1 || return 0
+  if wally query >/dev/null 2>&1; then
+    wally set -i "$wp" -m fill --transition fade --duration 350 >/dev/null 2>&1 || true
+  else
+    (
+      exec 9>&- 2>/dev/null
+      exec setsid wally --daemon --replace -m fill -i "$wp" >/dev/null 2>&1 < /dev/null
+    ) &
+  fi
+}
+
+# ---- Game-mode app hooks (stop/restart waybar + mako to cut polling) ----
+waybar_running() { command -v pgrep >/dev/null 2>&1 && pgrep -x waybar >/dev/null 2>&1; }
+waybar_layer_visible() {
+  hypr_live || return 1
+  # Hidden waybar stays mapped on Layer level 1 (bottom) after SIGUSR1; only
+  # the normal top layer means visible. Parse by block, not whole output.
+  hyprctl layers 2>/dev/null | awk '
+    /^[[:space:]]*Layer level [0-9]+/ { in_top = ($0 ~ /Layer level 2 \(top\):/); next }
+    in_top && /namespace: waybar/ { found = 1 }
+    END { exit !found }
+  '
+}
+waybar_ensure_visible() {
+  local want="$1" vis=no i
+  waybar_running || return 0
+  waybar_layer_visible && vis=yes
+  [[ "$vis" == "$want" ]] && return 0
+  if [[ "$want" == "no" ]]; then
+    pkill -USR1 -x waybar >/dev/null 2>&1 || return 0
+    for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
+      sleep 0.1
+      if ! waybar_layer_visible; then return 0; fi
+    done
+  fi
+  return 0
+}
+waybar_stop() {
+  waybar_running || return 0
+  pkill -TERM -x waybar >/dev/null 2>&1 || true
+  local i
+  for i in $(seq 1 30); do
+    waybar_running || return 0
+    sleep 0.05
+  done
+  pkill -KILL -x waybar >/dev/null 2>&1 || true
+  return 0
+}
+waybar_start() {
+  apps_live || return 0
+  hypr_live || return 0
+  waybar_running && return 0
+  command -v waybar >/dev/null 2>&1 || return 0
+  # Close the state lock fd in the daemon so it never holds the flock after we exit.
+  (
+    exec 9>&- 2>/dev/null
+    exec setsid waybar -c "$CONFIG_DIR/waybar/config.jsonc" -s "$CONFIG_DIR/waybar/style.css" >/dev/null 2>&1 < /dev/null
+  ) &
+  local i
+  for i in $(seq 1 40); do
+    waybar_running && return 0
+    sleep 0.05
+  done
+  return 0
+}
+mako_running() { command -v pgrep >/dev/null 2>&1 && pgrep -x mako >/dev/null 2>&1; }
+mako_mode_active() {
+  command -v makoctl >/dev/null 2>&1 || return 1
+  makoctl mode 2>/dev/null | grep -qx -- "$1"
+}
+mako_dnd_set() {
+  command -v makoctl >/dev/null 2>&1 || return 0
+  mako_running || return 0
+  if [[ "$1" == on ]]; then
+    makoctl mode -a do-not-disturb >/dev/null 2>&1 || true
+  else
+    makoctl mode -r do-not-disturb >/dev/null 2>&1 || true
+  fi
+}
+mako_stop() {
+  mako_running || return 0
+  pkill -TERM -x mako >/dev/null 2>&1 || true
+  local i
+  for i in $(seq 1 30); do
+    mako_running || return 0
+    sleep 0.05
+  done
+  pkill -KILL -x mako >/dev/null 2>&1 || true
+  return 0
+}
+mako_start() {
+  apps_live || return 0
+  hypr_live || return 0
+  mako_running && return 0
+  command -v mako >/dev/null 2>&1 || return 0
+  (
+    exec 9>&- 2>/dev/null
+    exec setsid mako -c "$CONFIG_DIR/mako/config" >/dev/null 2>&1 < /dev/null
+  ) &
+  local i
+  for i in $(seq 1 40); do
+    if mako_running; then
+      if command -v makoctl >/dev/null 2>&1; then
+        makoctl mode >/dev/null 2>&1 && return 0
+      else
+        return 0
+      fi
+    fi
+    sleep 0.05
+  done
+  return 0
+}
+game_snapshot_file() { printf '%s\n' "$STATE_DIR/.game-snapshot"; }
+game_dnd_token_file() { printf '%s\n' "$STATE_DIR/.game-dnd-token"; }
+game_snapshot_get() {
+  local key="$1" file
+  file="$(game_snapshot_file)"
+  [[ -f "$file" ]] || return 0
+  awk -v k="$key=" 'index($0, k) == 1 { print substr($0, length(k) + 1); exit }' "$file" 2>/dev/null || true
+}
+game_snapshot_write() {
+  local wb_run=no wb_vis=unavailable mako_run=no mako_dnd=unavailable tmp
+  if waybar_running; then
+    wb_run=yes
+    if waybar_layer_visible; then wb_vis=yes; else wb_vis=no; fi
+  fi
+  if mako_running; then
+    mako_run=yes
+    if mako_mode_active do-not-disturb; then mako_dnd=yes; else mako_dnd=no; fi
+  fi
+  tmp="$STATE_DIR/.game-snapshot.tmp.$$"
+  {
+    printf 'waybar_running=%s\n' "$wb_run"
+    printf 'waybar_visible=%s\n' "$wb_vis"
+    printf 'mako_running=%s\n' "$mako_run"
+    printf 'mako_dnd=%s\n' "$mako_dnd"
+  } > "$tmp" 2>/dev/null || { rm -f -- "$tmp"; return 0; }
+  mv -f -- "$tmp" "$(game_snapshot_file)" 2>/dev/null || true
+}
+game_app_on() {
+  apps_live || return 0
+  hypr_live || return 0
+  game_snapshot_write
+  # Stop the bar entirely (not just hide it) so it stops polling during games.
+  waybar_stop
+  if ! mako_running; then
+    mako_stop
+    return 0
+  fi
+  local token
+  token="$$-$(date +%s%N 2>/dev/null || date +%s)"
+  printf '%s\n' "$token" > "$(game_dnd_token_file)" 2>/dev/null || true
+  if ! command -v notify-send >/dev/null 2>&1; then
+    mako_stop
+    return 0
+  fi
+  timeout 2s notify-send -a "Hypr Glass" -u normal -t 2000 'GAME ON' 'Desktop effects off; VRR + tearing enabled' >/dev/null 2>&1 || true
+  (
+    set +e
+    exec 9>&- 2>/dev/null
+    sleep 2.2
+    current_token="$(cat "$(game_dnd_token_file)" 2>/dev/null || true)"
+    current_game="$(state_read game-mode)"
+    if [[ "$current_token" == "$token" && "$current_game" == on ]]; then
+      # Kill the daemon too once the GAME ON toast has had its 2 seconds.
+      pkill -TERM -x mako >/dev/null 2>&1
+    fi
+  ) >/dev/null 2>&1 &
+}
+game_app_off() {
+  apps_live || return 0
+  hypr_live || return 0
+  local wb_run wb_vis mako_run mako_dnd
+  wb_run="$(game_snapshot_get waybar_running)"
+  wb_vis="$(game_snapshot_get waybar_visible)"
+  mako_run="$(game_snapshot_get mako_running)"
+  mako_dnd="$(game_snapshot_get mako_dnd)"
+  rm -f -- "$(game_snapshot_file)" "$(game_dnd_token_file)" 2>/dev/null || true
+  # Default to restoring both apps if the snapshot is missing/old.
+  [[ "$wb_run" == yes || "$wb_run" == no ]] || wb_run=yes
+  [[ "$wb_vis" == yes || "$wb_vis" == no ]] || wb_vis=yes
+  if [[ "$wb_run" == yes ]]; then
+    if ! waybar_running; then waybar_start; fi
+    local i
+    for i in $(seq 1 40); do waybar_layer_visible && break; sleep 0.05; done
+    if [[ "$wb_vis" == no ]]; then waybar_ensure_visible no; else waybar_ensure_visible yes; fi
+  fi
+  [[ "$mako_run" == yes || "$mako_run" == no ]] || mako_run=yes
+  if [[ "$mako_run" == yes ]]; then
+    if ! mako_running; then mako_start; fi
+    if [[ "$mako_dnd" == yes ]]; then mako_dnd_set on; else mako_dnd_set off; fi
+  fi
+}
+theme_set() {
+  local id="${1:-}" skip_wallpaper=0 arg old_id old_wp new_wp wp set_wp=0
+  shift || true
+  for arg in "$@"; do
+    case "$arg" in
+      --no-wallpaper|--keep-wallpaper) skip_wallpaper=1 ;;
+      *) die "unknown option for theme set: $arg" ;;
+    esac
+  done
+  [[ -n "$id" ]] || die "usage: hypr-rice theme set <id> [--no-wallpaper]"
+  theme_valid "$id" || die "unknown theme: $id"
+  acquire_lock
+  old_id="$(theme_current)"; old_wp="$(wallpaper_current)"; new_wp="$old_wp"
+  if [[ "$skip_wallpaper" -eq 0 ]]; then
+    wp="$(resolve_wallpaper "$(theme_field "$id" 4)")"
+    if [[ -n "$wp" && -f "$wp" ]]; then new_wp="$wp"; set_wp=1; else info "theme wallpaper missing; keeping current: ${wp:-none}"; fi
+  fi
+  state_write theme "$id"
+  [[ "$set_wp" -eq 1 ]] && state_write wallpaper "$new_wp"
+  if ! render_state; then
+    state_write theme "$old_id"; [[ "$set_wp" -eq 1 ]] && state_write wallpaper "$old_wp"
+    render_state || true; die "render failed; restored $old_id"
+  fi
+  if ! reload_hyprland; then
+    state_write theme "$old_id"; [[ "$set_wp" -eq 1 ]] && state_write wallpaper "$old_wp"
+    render_state || true; reload_hyprland || true
+    die "theme switch to $id failed; reverted to $old_id"
+  fi
+  if apps_live; then
+    pkill -SIGUSR2 waybar >/dev/null 2>&1 || true
+    makoctl reload >/dev/null 2>&1 || true
+    if [[ -n "$new_wp" && -f "$new_wp" ]]; then set_wallpaper_live "$new_wp"; fi
+  fi
+}
+
+animation_set() {
+  local id="${1:-}" old
+  [[ -n "$id" ]] || die "usage: hypr-rice animation set <minimal|fluid|showoff>"
+  animation_valid "$id" || die "unknown animation: $id"
+  acquire_lock
+  old="$(animation_current)"
+  state_write animation "$id"
+  if ! render_state; then state_write animation "$old"; render_state || true; die "render failed; restored $old"; fi
+  if ! reload_hyprland; then
+    state_write animation "$old"; render_state || true; reload_hyprland || true
+    die "animation switch to $id failed; reverted to $old"
+  fi
+}
+
+glass_set() {
+  local new="${1:-}" old new_path old_path fail=0
+  [[ -n "$new" ]] || die "usage: hypr-rice glass set <hyprglass|hyprliquid|off>"
+  glass_valid "$new" || die "unknown glass engine: $new (expected hyprglass|hyprliquid|off)"
+  old="$(glass_current)"
+  if [[ "$new" != off ]]; then
+    new_path="$(plugin_so_path "$new")"
+    [[ -f "$new_path" ]] || die "plugin not found for $new: $new_path (set the HYPR_RICE_*_SO env var or install the plugin)"
+  fi
+  acquire_lock
+  state_write glass "$new"
+  if ! render_state; then state_write glass "$old"; render_state || true; die "render failed; restored $old"; fi
+  hypr_live || return 0
+  # Hyprland reconciles the declarative hl.plugin.load entries from plugins.lua:
+  # the previous glass engine is unloaded and the new one loaded on reload.
+  reload_hyprland || fail=1
+  if [[ "$fail" -eq 0 ]] && ! glass_expected "$new"; then
+    fail=1; info "expected glass plugin state not reached for $new"
+  fi
+  if [[ "$fail" -eq 0 ]]; then
+    # Second reload applies the generated state config now that the plugin settled.
+    reload_hyprland || fail=1
+  fi
+  if [[ "$fail" -ne 0 ]]; then
+    info "glass switch to $new failed; rolling back to $old"
+    state_write glass "$old"; render_state || true
+    reload_hyprland || true
+    glass_expected "$old" || true
+    reload_hyprland || true
+    die "glass switch to $new failed; reverted to $old"
+  fi
+}
+
+game_set() {
+  local target="${1:-}" old
+  [[ "$target" == on || "$target" == off ]] || die "usage: hypr-rice game on|off|toggle"
+  acquire_lock
+  old="$(game_current)"
+  [[ "$old" != "$target" ]] || return 0
+  state_write game-mode "$target"
+  if ! render_state; then state_write game-mode "$old"; render_state || true; die "render failed; restored $old"; fi
+  if ! reload_hyprland; then
+    state_write game-mode "$old"; render_state || true; reload_hyprland || true
+    die "game mode switch to $target failed; reverted to $old"
+  fi
+  if [[ "$target" == on ]]; then game_app_on; else game_app_off; fi
+}
+game_cmd() {
+  case "${1:-toggle}" in
+    toggle) if [[ "$(game_current)" == on ]]; then game_set off; else game_set on; fi ;;
+    on|off) game_set "$1" ;;
+    current) game_current ;;
+    *) die "usage: hypr-rice game toggle|on|off|current" ;;
+  esac
+}
+
+wallpaper_set() {
+  local value="${1:-}" abs old
+  [[ -n "$value" ]] || die "usage: hypr-rice wallpaper set <path>"
+  [[ -f "$value" ]] || die "no such wallpaper: $value"
+  abs="$(readlink -f -- "$value")"
+  acquire_lock
+  old="$(wallpaper_current)"
+  state_write wallpaper "$abs"
+  if ! render_state; then state_write wallpaper "$old"; render_state || true; die "render failed; restored wallpaper state"; fi
+  if apps_live; then set_wallpaper_live "$abs"; else info "wallpaper state updated; live wally apply skipped (repo/test mode)"; fi
+}
+wallpaper_restore() {
+  local wp
+  wp="$(wallpaper_current)"
+  if [[ -z "$wp" || ! -f "$wp" ]]; then wp="$(resolve_wallpaper "$(theme_field "$(theme_current)" 4)")"; fi
+  [[ -n "$wp" && -f "$wp" ]] || return 0
+  if apps_live; then set_wallpaper_live "$wp"; else info "wallpaper restore skipped live apply (repo/test mode)"; fi
+}
+
+status() {
+  local t a g gm w plugins
+  t="$(theme_current)"; a="$(animation_current)"; g="$(glass_current)"; gm="$(game_current)"; w="$(wallpaper_current)"
+  printf 'config: %s\n' "$CONFIG_DIR"
+  printf 'theme: %s (%s)\n' "$(theme_field "$t" 2)" "$t"
+  printf 'animation: %s\n' "$a"
+  printf 'glass: %s\n' "$g"
+  printf 'game-mode: %s\n' "$gm"
+  printf 'wallpaper: %s\n' "${w:-none}"
+  if current_in_sync; then printf 'current: %s (in sync)\n' "$CURRENT_STATE"; else printf 'current: %s (stale; run: hypr-rice render)\n' "$CURRENT_STATE"; fi
+  if hypr_live; then
+    plugins="$(hyprctl plugin list 2>/dev/null | awk '/^Plugin / { printf "%s%s", sep, $2; sep = "," }')"
+    printf 'plugins-loaded: %s\n' "${plugins:-none}"
+  else
+    printf 'hyprland-session: not connected (render-only)\n'
+  fi
+}
+
+foto_find() {
+  if [[ -z "$FOTO_BIN" || ! -x "$FOTO_BIN" ]]; then FOTO_BIN="$(command -v foto 2>/dev/null || true)"; fi
+  [[ -n "$FOTO_BIN" && -x "$FOTO_BIN" ]] || die "foto binary not found"
+}
+foto_run() {
+  local cfg="$CONFIG_DIR/foto/config.toml"
+  if [[ -f "$cfg" ]]; then "$FOTO_BIN" --config "$cfg" "$@"; else "$FOTO_BIN" "$@"; fi
+}
+menu_pick() {
+  local kind="$1" out
+  foto_find
+  out="$(HYPR_RICE_MENU="$kind" HYPR_RICE_BIN="$RICE_BIN" foto_run --show script 2>/dev/null)" || true
+  printf '%s' "$out"
+}
+row_name() {
+  local first="${1%%$'\n'*}" name
+  name="${first%%  ·  *}"
+  name="${name#\* }"
+  printf '%s\n' "$name"
+}
+
+menu_theme() {
+  local saved_id saved_wall out id
+  saved_id="$(theme_current)"; saved_wall="$(wallpaper_current)"
+  out="$(menu_pick theme)"
+  if [[ -z "$out" ]]; then
+    if [[ "$(theme_current)" != "$saved_id" ]]; then theme_set "$saved_id" --no-wallpaper; fi
+    if [[ -n "$saved_wall" && -f "$saved_wall" && "$(wallpaper_current)" != "$saved_wall" ]]; then wallpaper_set "$saved_wall"; fi
+    return 0
+  fi
+  id="$(awk -F '\t' -v name="$(row_name "$out")" '$2 == name { print $1; exit }' "$THEMES_DIR/index.tsv")"
+  [[ -n "$id" ]] || return 0
+  if [[ "$id" != "$(theme_current)" ]]; then theme_set "$id"; fi
+}
+menu_animation() {
+  local saved_id out id
+  saved_id="$(animation_current)"
+  out="$(menu_pick animation)"
+  if [[ -z "$out" ]]; then
+    if [[ "$(animation_current)" != "$saved_id" ]]; then animation_set "$saved_id"; fi
+    return 0
+  fi
+  id="$(awk -F '\t' -v name="$(row_name "$out")" '$2 == name { print $1; exit }' "$ANIM_DIR/meta.tsv")"
+  [[ -n "$id" ]] || return 0
+  if [[ "$id" != "$(animation_current)" ]]; then animation_set "$id"; fi
+}
+menu_glass() {
+  local saved_id out id
+  saved_id="$(glass_current)"
+  out="$(menu_pick glass)"
+  if [[ -z "$out" ]]; then
+    if [[ "$(glass_current)" != "$saved_id" ]]; then glass_set "$saved_id"; fi
+    return 0
+  fi
+  id="$(awk -F '\t' -v name="$(row_name "$out")" '$2 == name { print $1; exit }' "$GLASS_DIR/meta.tsv")"
+  [[ -n "$id" ]] || return 0
+  if [[ "$id" != "$(glass_current)" ]]; then glass_set "$id"; fi
+}
+menu_hub() {
+  local out action
+  out="$(menu_pick hub)"
+  [[ -n "$out" ]] || return 0
+  action="$(row_name "$out")"
+  case "$action" in
+    Themes) menu_theme ;;
+    Animations) menu_animation ;;
+    "Glass engine") menu_glass ;;
+    "Game mode") game_cmd toggle ;;
+    *) return 0 ;;
+  esac
+}
+
+cmd_render() { acquire_lock; render_state; }
+cmd_reload() {
+  acquire_lock
+  if hypr_live; then reload_hyprland || die "hyprctl reload reported errors"; else info "no live Hyprland session; nothing to reload"; fi
+}
+
+usage() {
+  cat <<'EOF'
+Usage: hypr-rice <command>
+
+  status                     Show active state, current sync and loaded plugins
+  render                     Render rice/current/state.lua from rice/state/
+  reload                     Reload Hyprland config (when connected)
+  theme current|list|set <id> [--no-wallpaper]
+  animation current|list|set <minimal|fluid|aurora|kinetic|showoff>
+  glass current|list|set <hyprglass|hyprliquid|off>
+  game toggle|on|off|current
+  wallpaper current|set <path>|apply <path>|restore
+  menu theme|animation|glass|hub
+EOF
+}
+
+cmd="${1:-}"
+[[ $# -gt 0 ]] && shift || true
+case "$cmd" in
+  status) status ;;
+  render) cmd_render ;;
+  reload) cmd_reload ;;
+  theme)
+    sub="${1:-}"; [[ $# -gt 0 ]] && shift || true
+    case "$sub" in
+      current) theme_current ;;
+      list) theme_list ;;
+      set) theme_set "$@" ;;
+      *) die "usage: hypr-rice theme current|list|set <id> [--no-wallpaper]" ;;
+    esac ;;
+  animation)
+    sub="${1:-}"; [[ $# -gt 0 ]] && shift || true
+    case "$sub" in
+      current) animation_current ;;
+      list) animation_list ;;
+      set) animation_set "$@" ;;
+      *) die "usage: hypr-rice animation current|list|set <id>" ;;
+    esac ;;
+  glass)
+    sub="${1:-}"; [[ $# -gt 0 ]] && shift || true
+    case "$sub" in
+      current) glass_current ;;
+      list) glass_list ;;
+      set) glass_set "$@" ;;
+      *) die "usage: hypr-rice glass current|list|set <hyprglass|hyprliquid|off>" ;;
+    esac ;;
+  game) game_cmd "$@" ;;
+  wallpaper)
+    sub="${1:-}"; [[ $# -gt 0 ]] && shift || true
+    case "$sub" in
+      current) wallpaper_current ;;
+      set|apply) wallpaper_set "${1:-}" ;;
+      restore) wallpaper_restore ;;
+      *) die "usage: hypr-rice wallpaper current|set <path>|apply <path>|restore" ;;
+    esac ;;
+  menu)
+    kind="${1:-hub}"
+    case "$kind" in
+      theme|themes) menu_theme ;;
+      animation|animations) menu_animation ;;
+      glass) menu_glass ;;
+      hub) menu_hub ;;
+      *) die "usage: hypr-rice menu theme|animation|glass|hub" ;;
+    esac ;;
+  help|-h|--help|'') usage ;;
+  *) usage >&2; exit 1 ;;
+esac

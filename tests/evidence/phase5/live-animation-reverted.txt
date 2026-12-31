@@ -1,0 +1,101 @@
+== live: animation-reverted ==
+-- status --
+config: /mnt/Movies/Obs/Hyprland-config/config/hypr
+theme: Violet Bloom (violet-bloom)
+animation: fluid
+glass: hyprglass
+game-mode: off
+wallpaper: /home/goku/Pictures/Wallpapers/91.png
+current: /mnt/Movies/Obs/Hyprland-config/config/hypr/rice/current/state.lua (in sync)
+plugins-loaded: hyprglass
+-- configerrors --
+
+
+-- plugin list --
+
+Plugin hyprglass by Hyprnux:
+	Handle: 55c23ce2c8c0
+	Version: 1.3.0
+	Description: Apple-style Liquid Glass effect
+
+-- getoption general.col.active_border --
+gradient data: ffb98cff 0deg
+set: true
+-- getoption general.col.inactive_border --
+gradient data: ff57489c 0deg
+set: true
+-- getoption decoration.shadow.enabled --
+bool: true
+set: true
+-- getoption decoration.rounding --
+int: 14
+set: true
+-- getoption general.border_size --
+int: 2
+set: true
+-- getoption animations.enabled --
+bool: true
+set: true
+-- repl animations.enabled --
+true
+-- animations grep --
+		bezier: 
+		enabled: -1
+		speed: 0.00
+		style: 
+		bezier: 
+		enabled: -1
+		speed: 0.00
+		style: 
+		bezier: 
+		enabled: -1
+		speed: 0.00
+		style: 
+		bezier: 
+		enabled: -1
+		speed: 0.00
+		style: 
+	name: windowsMove
+		bezier: fluid_ease
+		enabled: 1
+		speed: 1.40
+		style: 
+		bezier: 
+		enabled: -1
+		speed: 0.00
+		style: 
+	name: zoomFactor
+		bezier: fluid_ease
+		enabled: 1
+		speed: 2.20
+		style: 
+		bezier: default
+		enabled: 0
+		speed: 1.00
+		style: 
+		bezier: 
+		enabled: -1
+		speed: 0.00
+		style: 
+		bezier: default
+		enabled: 0
+		speed: 1.00
+		style: 
+		bezier: 
+		enabled: -1
+		speed: 0.00
+		style: 
+		bezier: default
+		enabled: 0
+		speed: 1.00
+		style: 
+		bezier: 
+		enabled: -1
+		speed: 0.00
+		style: 
+	name: fade
+		bezier: fluid_ease
+		enabled: 1
+		speed: 2.20
+		style: 
+	name: border

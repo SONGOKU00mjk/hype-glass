@@ -1,0 +1,34 @@
+Window 55c23e0c1110 -> Phase5Glass:
+	mapped: 1
+	hidden: 0
+	visible: 1
+	acceptsInput: 1
+	at: 127,260
+	size: 700,500
+	workspace: 1 (1)
+	floating: 1
+	monitor: 0
+	class: hypr-rice-test
+	title: Phase5Glass
+	initialClass: hypr-rice-test
+	initialTitle: Phase5Glass
+	pid: 141094
+	xwayland: 0
+	pinned: 0
+	pinFullscreened: 0
+	fullscreen: 0
+	fullscreenClient: 0
+	fullscreenHandler: default
+	allowedOverFullscreen: 1
+	grouped: 0
+	tags: hyprglass_enabled*
+	swallowing: 0
+	focusHistoryID: 0
+	inhibitingIdle: 0
+	xdgTag: 
+	xdgDescription: 
+	contentType: none
+	tearingHint: 0
+	stableID: 18000002
+
+
